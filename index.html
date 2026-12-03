@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="W&S Finance">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b1419">
+<meta name="theme-color" content="#f2f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1419" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,428 +18,248 @@
 <title>Win and Swim Finance</title>
 <style>
   /* ============================================================
-     Win and Swim Finance — design system
-     One family (Instrument Sans), fixed rem scale, tinted neutrals,
-     motion only where it reports a state change. Contrast for every
-     text/background pair is >= 4.5:1 in both themes.
+     Win and Swim Finance
+     Three views of one month: Win and Swim after its mandatory costs, after the
+     extras too, and with personal income added. One number leads each view; the
+     rest explains it. Light or dark follows the phone.
      ============================================================ */
   :root{
-    color-scheme:dark;
-
+    color-scheme:light;
     --font:"Instrument Sans",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-
-    /* type scale, ratio ~1.18, fixed (product UI, not fluid) */
-    --fs-2xs:.6875rem; --fs-xs:.75rem;  --fs-sm:.8125rem; --fs-base:.9375rem;
-    --fs-md:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem;   --fs-2xl:1.875rem;
-
-    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px;
-    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-full:999px;
-
-    /* motion — built-in curves are too weak; never ease-in on UI */
-    --ease-out:cubic-bezier(.23,1,.32,1);
-    --ease-in-out:cubic-bezier(.77,0,.175,1);
-    --t-fast:120ms; --t:180ms; --t-slow:240ms;
-
-    /* Dark only, by choice — surfaces rise with elevation, neutrals tinted
-       toward the accent. There is no light palette to fall back to. */
-    --bg:#0b1419; --surface:#111e25; --surface-2:#16262e; --surface-3:#1d313a;
-    --ink:#e8f0f4; --ink-2:#a9c0cb; --muted:#7f9ba8;
-    --line:#22353f; --line-strong:#314854;
-    --accent:#3bb6d8; --accent-ink:#8fd9ee; --accent-bg:#13323d; --on-accent:#04222c;
-    --good:#4ecb96; --good-bg:#10312a;
-    --bad:#ff8177;  --bad-bg:#36191a;
-    --warn:#e0a458; --warn-bg:#33240f;
-    --fill-good:#2a9d77; --fill-bad:#cf4a3e;
-    --ring:#3bb6d8;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
-    --shadow-md:0 1px 2px rgba(0,0,0,.3),0 8px 20px -10px rgba(0,0,0,.6);
-
-    --viz-income:#3bb6d8; --viz-expense:#f08a52; --viz-profit:#4ecb96;
-    --viz-muted:#6d8593; --viz-grid:#1e313a; --viz-baseline:#314854;
-    --viz-text:#7f9ba8;
+    --bg:#f2f5f7; --surface:#ffffff; --surface-2:#f2f6f8; --surface-3:#e5ecf0;
+    --ink:#0e1c23; --ink-2:#36505b; --muted:#5a707c;
+    --line:#e3e9ed; --line-strong:#cfd9df;
+    --accent:#0a7fa6; --accent-bg:#e3f3f9; --on-accent:#ffffff;
+    --good:#11805b; --bad:#c0392b;
+    --warn:#8a5a00; --warn-bg:#fff3d1;
+    --bar-core:#0a7fa6; --bar-extra:#c0702a; --bar-income:#11805b;
+    --shadow:0 1px 2px rgba(15,40,55,.05),0 6px 18px -10px rgba(15,40,55,.18);
+    --r:18px;
+    --ease:cubic-bezier(.23,1,.32,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --bg:#0b1419; --surface:#121f26; --surface-2:#16262e; --surface-3:#1e323c;
+      --ink:#e9f1f5; --ink-2:#b8cad3; --muted:#8ca4af;
+      --line:#1f343e; --line-strong:#2e4652;
+      --accent:#4cc3e3; --accent-bg:#12333e; --on-accent:#04222c;
+      --good:#4fd09a; --bad:#ff8a7e;
+      --warn:#e9b25c; --warn-bg:#33260f;
+      --bar-core:#4cc3e3; --bar-extra:#e39a55; --bar-income:#4fd09a;
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 24px -14px rgba(0,0,0,.7);
+    }
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   html{-webkit-text-size-adjust:100%;}
-  body{
-    font-family:var(--font); font-size:var(--fs-base); line-height:1.5;
-    background:var(--bg); color:var(--ink);
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  }
-  /* native browser surfaces follow the theme too */
-  ::selection{background:var(--accent-bg);color:var(--accent-ink);}
-  :where(input,textarea){caret-color:var(--accent);}
-  *{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
-  ::-webkit-scrollbar{width:10px;height:10px;}
-  ::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:var(--r-full);
-    border:3px solid transparent;background-clip:content-box;}
-  ::-webkit-scrollbar-track{background:transparent;}
-  :focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:var(--r-sm);}
+  body{font-family:var(--font);font-size:1rem;line-height:1.45;background:var(--bg);color:var(--ink);
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  ::selection{background:var(--accent-bg);}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px;}
 
-  .page{max-width:900px;margin:0 auto;
-    padding:calc(env(safe-area-inset-top) + var(--s3)) var(--s4)
-            calc(env(safe-area-inset-bottom) + 96px);}
-  @media (min-width:640px){ .page{padding-bottom:var(--s7);} }
+  .page{max-width:680px;margin:0 auto;
+    padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 100px);}
+  @media (min-width:720px){ .page{padding-bottom:48px;} }
 
   /* ---------- header ---------- */
-  .app-header{display:flex;align-items:center;gap:var(--s3);
-    padding:var(--s2) var(--s1) var(--s5);}
-  .brand{display:flex;align-items:center;gap:var(--s2);
-    font-size:var(--fs-md);font-weight:600;letter-spacing:-.015em;color:var(--ink);}
-  .brand b{font-weight:600;color:var(--muted);}
-  .brand-mark{width:26px;height:26px;color:var(--accent);flex-shrink:0;line-height:0;}
-  .brand-mark svg{width:100%;height:100%;display:block;}
-  .app-header .spacer{flex:1;}
-  #who{display:flex;align-items:center;gap:var(--s2);min-width:0;}
-  .brand>span{white-space:nowrap;}
-  .who-email{max-width:32ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  /* on a phone the signed-in address is noise; the icon still logs you out */
-  @media (max-width:639px){ .who-email,.who-label{display:none;} }
-
-  /* ---------- navigation ----------
-     Phone: a fixed bottom bar, like the installed app it is.
-     Desktop: a segmented control at the top of the content. */
-  nav.tabs{display:flex;gap:var(--s1);}
-  nav.tabs button{
-    flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:3px;
-    border:none;background:none;color:var(--muted);
-    font-size:var(--fs-2xs);font-weight:600;letter-spacing:.005em;
-    padding:var(--s2) 2px;border-radius:var(--r-md);position:relative;
-    transition:color var(--t-fast) var(--ease-out);
-  }
-  nav.tabs button .icon{width:22px;height:22px;
-    transition:transform var(--t) var(--ease-out);}
-  /* Six tabs share the width. Each starts from its own label's width and the spare room is
-     shared out, so "Transactions" gets what "Btw" doesn't need; only past that does a label
-     shorten instead of pushing the bar wider. */
-  nav.tabs button{min-width:0;}
-  nav.tabs button>span:not(.badge):not(.icon){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  nav.tabs button.active{color:var(--accent);}
-  nav.tabs button.active .icon{transform:translateY(-1px);}
-  nav.tabs button:active{transform:scale(.94);}
-  @media (max-width:639px){
-    nav.tabs{
-      position:fixed;left:0;right:0;bottom:0;z-index:20;
-      padding:var(--s1) var(--s2) calc(env(safe-area-inset-bottom) + var(--s1));
-      background:var(--surface);
-      background:color-mix(in srgb,var(--surface) 88%,transparent);
-      -webkit-backdrop-filter:saturate(180%) blur(12px);
-      backdrop-filter:saturate(180%) blur(12px);
-      border-top:1px solid var(--line);
-    }
-  }
-  @media (min-width:640px){
-    nav.tabs{margin:0 0 var(--s5);padding:var(--s1);gap:2px;
-      background:var(--surface-3);border-radius:var(--r-md);}
-    nav.tabs button{flex-direction:row;gap:var(--s2);
-      font-size:var(--fs-sm);padding:var(--s2) var(--s3);border-radius:var(--r-sm);}
-    nav.tabs button .icon{width:16px;height:16px;}
-    nav.tabs button.active{background:var(--surface);color:var(--accent);
-      box-shadow:var(--shadow-sm);}
-    nav.tabs button.active .icon{transform:none;}
-  }
-  /* a narrow window can't fit six icon+label tabs in one row: the labels carry it alone */
-  @media (min-width:640px) and (max-width:799px){ nav.tabs button .icon{display:none;} }
-  @media (hover:hover) and (pointer:fine){
-    nav.tabs button:hover{color:var(--ink-2);}
-    nav.tabs button.active:hover{color:var(--accent);}
-  }
+  .top{display:flex;align-items:center;gap:8px;padding:6px 0 10px;}
+  .brand{display:flex;align-items:center;gap:8px;margin:0;font-size:1.0625rem;font-weight:650;letter-spacing:-.01em;}
+  .brand-mark{width:26px;height:26px;color:var(--accent);line-height:0;}
+  .brand-mark svg{width:100%;height:100%;}
+  .spacer{flex:1;}
+  #who{display:flex;gap:2px;}
 
   /* ---------- controls ---------- */
-  button{
-    font:inherit;font-weight:550;cursor:pointer;
-    display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-    border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
-    border-radius:var(--r-sm);padding:var(--s2) var(--s4);min-height:38px;
-    transition:background var(--t-fast) ease,border-color var(--t-fast) ease,
-               color var(--t-fast) ease,transform var(--t-fast) var(--ease-out);
-  }
-  button:active{transform:scale(.97);}
-  button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-  button.good{background:var(--good);border-color:var(--good);color:#fff;}
-  button.ghost{background:transparent;border-color:transparent;color:var(--muted);
-    padding:var(--s1) var(--s2);min-height:0;}
-  button.danger{color:var(--bad);border-color:transparent;background:transparent;}
-  button.small{padding:var(--s1) var(--s3);font-size:var(--fs-sm);min-height:30px;
-    border-radius:7px;}
-  button:disabled{opacity:.45;cursor:not-allowed;transform:none;}
-  button:disabled:active{transform:none;}
-  @media (hover:hover) and (pointer:fine){
-    button:hover:not(:disabled){background:var(--surface-2);border-color:var(--line-strong);}
-    button.primary:hover:not(:disabled){background:var(--accent-ink);border-color:var(--accent-ink);}
-    button.good:hover:not(:disabled){filter:brightness(.92);}
-    button.ghost:hover:not(:disabled){background:var(--surface-3);color:var(--ink);}
-    button.danger:hover:not(:disabled){background:var(--bad-bg);border-color:transparent;}
-  }
-  button.icon-btn{width:30px;height:30px;min-height:0;padding:0;flex-shrink:0;}
-  button.icon-btn .icon{width:15px;height:15px;}
-  button.ghost .icon{width:15px;height:15px;}
-
-  input,select,textarea{
-    font:inherit;font-size:var(--fs-base);color:var(--ink);background:var(--surface);
-    border:1px solid var(--line-strong);border-radius:var(--r-sm);
-    padding:var(--s2) var(--s3);min-height:38px;
-    transition:border-color var(--t-fast) ease,box-shadow var(--t-fast) ease;
-  }
-  textarea{line-height:1.5;resize:vertical;}
-  input:focus,select:focus,textarea:focus{
-    outline:none;border-color:var(--accent);
-    box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);}
-  input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;}
-  select.small,input.small{padding:var(--s1) var(--s2);font-size:var(--fs-sm);min-height:30px;}
-  input[type=checkbox]{accent-color:var(--accent);min-height:0;width:16px;height:16px;}
-  .icon{display:inline-block;width:18px;height:18px;flex-shrink:0;line-height:0;}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;}
+  button:disabled{opacity:.35;cursor:default;}
+  .icon{display:inline-block;width:20px;height:20px;flex-shrink:0;line-height:0;}
   .icon svg{width:100%;height:100%;display:block;}
+  .icon-btn{width:40px;height:40px;border-radius:12px;display:inline-grid;place-items:center;
+    color:var(--muted);transition:background .15s ease,color .15s ease;}
+  .icon-btn.on{background:var(--surface-3);color:var(--ink);}
+  @media (hover:hover){ .icon-btn:hover:not(:disabled){background:var(--surface-3);color:var(--ink);} }
+  .seg{display:inline-flex;background:var(--surface-3);border-radius:11px;padding:3px;flex-shrink:0;}
+  .seg button{padding:6px 12px;border-radius:8px;font-size:.875rem;font-weight:600;color:var(--ink-2);
+    transition:background .15s ease,color .15s ease;}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);}
+  .pill{display:inline-flex;align-items:center;font-size:.75rem;font-weight:650;line-height:1.5;
+    padding:1px 8px;border-radius:999px;background:var(--surface-3);color:var(--ink-2);white-space:nowrap;}
+  .pill.warn{background:var(--warn-bg);color:var(--warn);}
+  .chev{width:18px;height:18px;color:var(--muted);transition:transform .2s var(--ease);}
+  .chev.up{transform:rotate(180deg);}
 
-  /* ---------- surfaces ----------
-     Cards group related things; they never nest inside one another. */
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:var(--s5);margin-bottom:var(--s4);box-shadow:var(--shadow-sm);}
-  .card h2{margin:0;font-size:var(--fs-lg);font-weight:600;letter-spacing:-.015em;
-    text-wrap:balance;}
-  .row{display:flex;align-items:center;gap:var(--s3);}
-  .row.wrap{flex-wrap:wrap;}
+  /* ---------- the three views ----------
+     Phone: a bottom bar, like the installed app it is. Wider: a segmented control on top. */
+  nav.tabs{display:flex;gap:4px;}
+  nav.tabs button{display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--muted);
+    transition:color .15s ease,background .15s ease;}
+  nav.tabs button[aria-current="page"]{color:var(--accent);}
+  @media (max-width:719px){
+    nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;
+      padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);
+      background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);
+      -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+      border-top:1px solid var(--line);}
+    nav.tabs button{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;border-radius:12px;font-size:.75rem;}
+    nav.tabs button .icon{width:24px;height:24px;}
+  }
+  @media (min-width:720px){
+    nav.tabs{background:var(--surface-3);padding:4px;border-radius:14px;margin-bottom:14px;}
+    nav.tabs button{flex:1 1 0;gap:8px;padding:10px 12px;border-radius:10px;font-size:.9375rem;color:var(--ink-2);}
+    nav.tabs button .icon{width:18px;height:18px;}
+    nav.tabs button[aria-current="page"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow);}
+  }
+
+  /* ---------- period ---------- */
+  .period{display:flex;align-items:center;gap:2px;margin:2px 0 12px;}
+  .period .icon-btn{width:36px;height:36px;}
+  .period-label{display:flex;align-items:center;gap:8px;padding:0 4px;
+    font-size:1.25rem;font-weight:650;letter-spacing:-.015em;white-space:nowrap;}
+  .period-label .short{display:none;}
+  @media (max-width:479px){
+    .period-label{font-size:1.125rem;}
+    .period-label .long{display:none;}
+    .period-label .short{display:inline;}
+  }
+
+  /* ---------- cards ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:20px;margin-bottom:12px;}
+  .card-title{margin:0 0 10px;font-size:1.0625rem;font-weight:650;letter-spacing:-.01em;}
   .muted{color:var(--muted);}
-  .small{font-size:var(--fs-sm);}
-  .tiny{font-size:var(--fs-xs);}
-  .stack>*+*{margin-top:var(--s3);}
-  .stack>input,.stack>select,.stack>textarea{width:100%;}
-  .center{text-align:center;}
-  /* more air above a heading than below it, so it binds to what it labels */
-  .section-label{font-size:var(--fs-2xs);font-weight:700;text-transform:uppercase;
-    letter-spacing:.07em;color:var(--muted);margin:0 0 var(--s3);}
-  .card>.section-label+*{margin-top:0;}
-  .link{color:var(--accent);text-decoration:underline;text-underline-offset:2px;
-    text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);}
-  @media (hover:hover){ .link:hover{text-decoration-color:var(--accent);} }
+  .pos{color:var(--good);}
+  .neg{color:var(--bad);}
+  .empty{text-align:center;color:var(--muted);padding:40px 16px;}
 
-  .err,.banner{border-radius:var(--r-md);padding:var(--s3) var(--s4);
-    font-size:var(--fs-sm);display:flex;gap:var(--s2);align-items:flex-start;
-    transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out);}
-  .err{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-bg);
-    border-color:color-mix(in srgb,var(--bad) 25%,transparent);
-    margin-top:var(--s2);}
-  .banner{background:var(--warn-bg);color:var(--warn);margin-bottom:var(--s3);
-    border:1px solid var(--warn-bg);
-    border-color:color-mix(in srgb,var(--warn) 25%,transparent);}
-  .banner.ok{background:var(--good-bg);color:var(--good);
-    border-color:color-mix(in srgb,var(--good) 25%,transparent);}
-  @starting-style{ .err,.banner{opacity:0;transform:translateY(-4px);} }
-  .empty{text-align:center;color:var(--muted);padding:var(--s7) var(--s4);
-    font-size:var(--fs-sm);text-wrap:pretty;}
-
-  /* ---------- KPI row ----------
-     One panel split by hairlines rather than four floating cards. */
-  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
-    background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);
-    box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:var(--s4);}
-  .tile{background:var(--surface);padding:var(--s4);display:flex;flex-direction:column;}
-  /* a label that wraps to two lines must not push its figure below its neighbours' */
-  .tile .lbl{flex:1;}
-  /* an odd last tile fills the row rather than leaving half of it empty */
-  .tile:last-child:nth-child(odd){grid-column:1 / -1;}
-  @media (min-width:640px){
-    .tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
-    .tile:last-child:nth-child(odd){grid-column:auto;}
-  }
-  .tile .lbl{font-size:var(--fs-2xs);font-weight:700;text-transform:uppercase;
-    letter-spacing:.07em;color:var(--muted);}
-  .tile .val{font-size:var(--fs-xl);font-weight:650;letter-spacing:-.025em;
-    margin-top:var(--s1);font-variant-numeric:tabular-nums;line-height:1.15;}
-  .tile .sub{font-size:var(--fs-xs);color:var(--muted);margin-top:3px;
-    font-variant-numeric:tabular-nums;}
-  .amt-pos{color:var(--good);}
-  .amt-neg{color:var(--bad);}
-
-  /* ---------- filters ---------- */
-  .filters{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;
-    margin-bottom:var(--s4);}
-  .filters input[type=search]{flex:1;min-width:150px;}
-  .filters label.chk{display:inline-flex;align-items:center;gap:var(--s2);
-    font-size:var(--fs-sm);color:var(--muted);white-space:nowrap;cursor:pointer;
-    padding:var(--s1) var(--s2);border-radius:var(--r-sm);}
-  @media (hover:hover){ .filters label.chk:hover{background:var(--surface-3);color:var(--ink);} }
-
-  /* ---------- charts ---------- */
-  .chart-box{position:relative;height:250px;}
-  .chart-box.tall{height:290px;}
-
-  /* ---------- transactions ---------- */
-  .tx-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s2);
-    border-bottom:1px solid var(--line);font-size:var(--fs-sm);
-    border-radius:var(--r-sm);
-    transition:background var(--t-fast) ease;}
-  .tx-row:last-child{border-bottom:none;}
-  @media (hover:hover) and (pointer:fine){ .tx-row:hover{background:var(--surface-2);} }
-  .tx-date{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;
-    width:78px;flex-shrink:0;font-size:var(--fs-xs);}
-  .tx-main{flex:1;min-width:0;}
-  .tx-name{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .tx-desc{color:var(--muted);font-size:var(--fs-xs);overflow:hidden;
-    text-overflow:ellipsis;white-space:nowrap;}
-  .tx-amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;
-    text-align:right;width:100px;flex-shrink:0;}
-  .tx-row select{max-width:150px;}
-  .badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-2xs);
-    font-weight:650;background:var(--surface-3);color:var(--muted);
-    padding:2px 8px;border-radius:var(--r-full);white-space:nowrap;
-    font-variant-numeric:tabular-nums;}
-  .badge.warn{background:var(--warn-bg);color:var(--warn);}
-  nav.tabs .badge.warn{position:absolute;top:2px;left:50%;margin-left:6px;
-    padding:1px 5px;font-size:9px;}
-  @media (min-width:640px){
-    nav.tabs .badge.warn{position:static;margin-left:0;padding:2px 7px;font-size:var(--fs-2xs);}
-  }
-
-  /* ---------- import ---------- */
-  .editline{display:flex;gap:var(--s2);align-items:center;padding:var(--s2) 0;
-    border-bottom:1px solid var(--line);flex-wrap:wrap;}
-  .editline:last-child{border-bottom:none;}
-  .editline input[type=text]{flex:1;min-width:110px;}
-
-  /* ---------- tables ---------- */
-  .pl-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);
-    font-variant-numeric:tabular-nums;}
-  .pl-table th,.pl-table td{padding:var(--s2) var(--s3);text-align:right;
-    white-space:nowrap;border-bottom:1px solid var(--line);}
-  .pl-table th:first-child,.pl-table td:first-child{text-align:left;}
-  .pl-table thead th{color:var(--muted);font-weight:650;font-size:var(--fs-2xs);
-    text-transform:uppercase;letter-spacing:.06em;
-    position:sticky;top:0;background:var(--surface);z-index:1;
-    border-bottom:1px solid var(--line-strong);}
-  .pl-table tbody tr{transition:background var(--t-fast) ease;}
-  @media (hover:hover) and (pointer:fine){ .pl-table tbody tr:hover{background:var(--surface-2);} }
-  .pl-table tr.total td{font-weight:700;border-top:1.5px solid var(--line-strong);
-    border-bottom:none;color:var(--ink);}
-  .pl-table tr:last-child td{border-bottom:none;}
-  .pl-table tr.now td{background:var(--accent-bg);}
-  .pl-table td.muted{color:var(--muted);}
-  .scroll-x{overflow-x:auto;overscroll-behavior-x:contain;}
-  .exp-table{margin-top:var(--s2);}
-  .exp-table td.share,.exp-table th.share{text-align:left;width:46%;}
-  .bar-wrap{display:flex;align-items:center;gap:var(--s2);}
-  .bar-track{flex:1;height:7px;min-width:36px;background:var(--surface-3);
-    border-radius:var(--r-full);overflow:hidden;}
-  .bar-fill{height:100%;background:var(--viz-expense);border-radius:var(--r-full);}
-  .bar-pct{width:36px;text-align:right;color:var(--muted);font-size:var(--fs-xs);}
+  /* ---------- hero: the one number ---------- */
+  .hero .kicker{font-size:.9375rem;font-weight:600;color:var(--ink-2);}
+  .hero .num{font-size:clamp(2.5rem,11vw,3.4rem);font-weight:680;letter-spacing:-.035em;line-height:1.05;
+    margin:6px 0 18px;}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px;
+    border-top:1px solid var(--line);padding-top:14px;}
+  .stat .l{font-size:.8125rem;font-weight:550;color:var(--muted);}
+  .stat .v{font-size:1.125rem;font-weight:650;margin-top:2px;white-space:nowrap;}
+  .ytd{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;
+    border-top:1px solid var(--line);font-size:.9375rem;color:var(--ink-2);}
+  .ytd b{color:var(--ink);font-weight:650;}
+  .ytd b.neg{color:var(--bad);}
 
   /* ---------- btw ---------- */
-  .btw-table td.btw-code{font-weight:700;color:var(--accent-ink);width:3em;}
-  .btw-table th:nth-child(2),.btw-table td.btw-what{text-align:left;white-space:normal;
-    color:var(--ink-2);}
-  .btw-table tr.sub td{color:var(--muted);}
-  .vat-note{margin:calc(-1 * var(--s2)) 2px var(--s3);}
+  .card.btw{padding:0;}
+  .btw-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px 14px 18px;
+    border-radius:var(--r);}
+  .btw-l{display:flex;flex-direction:column;min-width:0;flex:1;}
+  .btw-t{font-weight:650;}
+  .btw-s{font-size:.8125rem;color:var(--muted);}
+  .btw-v{font-size:1.25rem;font-weight:680;letter-spacing:-.02em;white-space:nowrap;}
+  .btw-body{padding:0 18px 16px;}
+  .btw-table{width:100%;border-collapse:collapse;font-size:.875rem;}
+  .btw-table th,.btw-table td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;}
+  .btw-table th{font-size:.75rem;font-weight:650;color:var(--muted);}
+  .btw-table th:nth-child(2),.btw-table td:nth-child(2){text-align:left;white-space:normal;color:var(--ink-2);}
+  .btw-table td.code{text-align:left;font-weight:700;color:var(--accent);width:2.6em;}
+  .btw-table tr.total td{font-weight:700;border-bottom:0;color:var(--ink);}
 
-  /* ---------- pool ---------- */
-  .pool-note{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s3);
-    line-height:1.55;text-wrap:pretty;max-width:68ch;}
-  .pool-skip{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s1);}
-  .poolrow{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;}
-  /* the pool tab carries the accent: water-blue bars, the current month lit up */
-  .tile .val.accent{color:var(--accent);}
-  .day-chip{display:inline-block;padding:1px var(--s2);border-radius:var(--r-full);
-    background:var(--accent-bg);color:var(--accent-ink);font-weight:600;
-    font-size:var(--fs-xs);line-height:1.6;}
-  .pool-table th.pool-bar,.pool-table td.pool-bar{width:40%;padding-right:0;}
-  .pool-table .bar-track{width:100%;}
-  .pool-table .bar-fill{background:var(--accent);}
-  .pool-table td.pool-amt{font-weight:600;}
-  .pool-table tr.now td:first-child{color:var(--accent-ink);font-weight:650;}
+  /* ---------- breakdown ---------- */
+  .group+.group{margin-top:18px;}
+  .group-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:6px;
+    border-bottom:1px solid var(--line-strong);font-size:.875rem;font-weight:650;color:var(--ink-2);}
+  .line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:7px;
+    width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);}
+  .line .name{display:flex;align-items:center;gap:6px;min-width:0;font-weight:550;}
+  .line .name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .line .amt{font-weight:600;white-space:nowrap;}
+  .line .bar{grid-column:1 / -1;height:4px;border-radius:999px;background:var(--surface-3);overflow:hidden;}
+  .line .bar i{display:block;height:100%;border-radius:inherit;background:var(--bar-core);}
+  .g-income .bar i{background:var(--bar-income);}
+  .g-extra .bar i{background:var(--bar-extra);}
+  .g-salary .bar i{background:var(--accent);}
+  button.line{cursor:pointer;}
+  @media (hover:hover){ button.line:hover .name>span{color:var(--accent);} }
+  .result{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;
+    font-size:1.1875rem;font-weight:700;letter-spacing:-.015em;}
+  .aside{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:11px 12px;border-radius:12px;
+    background:var(--surface-2);color:var(--ink-2);font-size:.9375rem;text-align:left;}
+  .aside .t{flex:1;}
+  .aside .amt{font-weight:600;color:var(--ink);}
+  @media (hover:hover){ .aside:hover{background:var(--surface-3);} }
 
-  /* ---------- break-even ---------- */
-  .be-bar{position:relative;height:18px;background:var(--surface-3);
-    border-radius:var(--r-full);overflow:hidden;}
-  .be-bar.big{height:28px;border-radius:10px;}
-  .be-fill{height:100%;border-radius:inherit;
-    transition:width var(--t-slow) var(--ease-out);}
-  .be-fill.ok{background:var(--fill-good);}
-  .be-fill.short{background:var(--fill-bad);}
-  .be-mark{position:absolute;top:0;bottom:0;width:2px;
-    background:var(--ink-2);
-    background:color-mix(in srgb,var(--ink) 62%,transparent);}
-  .be-head{font-size:var(--fs-lg);font-weight:650;letter-spacing:-.02em;
-    margin:0 0 var(--s3);text-wrap:balance;}
-  .be-item{padding:var(--s3) 0;border-bottom:1px solid var(--line);}
-  .be-item:last-child{border-bottom:none;padding-bottom:0;}
-  .be-line{display:flex;justify-content:space-between;align-items:baseline;
-    gap:var(--s3);font-variant-numeric:tabular-nums;margin-top:var(--s2);flex-wrap:wrap;}
-  .be-line.sub>span{white-space:nowrap;}
-  .be-meta{margin-top:var(--s3);}
-  .note-toggle{margin-top:var(--s3);}
-  .note-toggle>summary{font-size:var(--fs-xs);color:var(--muted);cursor:pointer;
-    list-style:none;display:inline-flex;align-items:center;gap:5px;padding:2px 0;}
-  .note-toggle>summary::-webkit-details-marker{display:none;}
-  .note-toggle>summary::after{content:"";width:5px;height:5px;
-    border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
-    transform:rotate(45deg) translateY(-1px);
-    transition:transform var(--t) var(--ease-out);}
-  .note-toggle[open]>summary::after{transform:rotate(-135deg) translateY(1px);}
-  @media (hover:hover){ .note-toggle>summary:hover{color:var(--ink-2);} }
-  .be-line .m{font-weight:600;font-size:var(--fs-base);display:inline-flex;
-    align-items:center;gap:var(--s2);}
-  .be-line .g{font-weight:650;font-size:var(--fs-base);}
-  .be-line.sub{font-size:var(--fs-xs);color:var(--muted);margin-top:var(--s1);}
+  /* the pool, folded into its own cost line */
+  .pool-panel{background:var(--surface-2);border-radius:14px;padding:14px;margin:4px 0 8px;}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-bottom:12px;}
+  .kv .l{font-size:.75rem;font-weight:600;color:var(--muted);}
+  .kv .v{font-weight:650;margin-top:1px;white-space:nowrap;}
+  .kv .v .pill{margin-left:6px;}
+  .mini{width:100%;border-collapse:collapse;font-size:.875rem;}
+  .mini th,.mini td{padding:6px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);}
+  .mini th{font-size:.75rem;font-weight:650;color:var(--muted);}
+  .mini th:first-child,.mini td:first-child{text-align:left;}
+  .mini tr:last-child td{border-bottom:0;}
+  .mini tr.sel td{color:var(--accent);font-weight:650;}
+  .mini tr.total td{font-weight:700;border-top:1px solid var(--line-strong);}
 
-  /* ---------- skeleton (loading reads as shape, not a spinner) ---------- */
-  .skel{background:var(--surface-3);
-    background:linear-gradient(90deg,var(--surface-3) 25%,
-    color-mix(in srgb,var(--surface-3) 45%,var(--surface)) 37%,var(--surface-3) 63%);
-    background-size:400% 100%;border-radius:var(--r-sm);
-    animation:skel 1.4s linear infinite;}
-  @keyframes skel{from{background-position:100% 0;}to{background-position:0 0;}}
-  .skel-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
-    background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);
-    overflow:hidden;margin-bottom:var(--s4);}
-  @media (min-width:640px){ .skel-tiles{grid-template-columns:repeat(4,1fr);} }
-  .skel-tile{background:var(--surface);padding:var(--s4);}
+  /* ---------- months ---------- */
+  .tplot{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;}
+  .zero{position:absolute;left:0;right:0;height:1px;background:var(--line-strong);pointer-events:none;}
+  .tcol{position:relative;height:100%;border-radius:8px;transition:background .15s ease;}
+  .tcol[aria-pressed="true"]{background:var(--accent-bg);}
+  @media (hover:hover){ .tcol:not([aria-pressed="true"]):hover{background:var(--surface-2);} }
+  .tcol .b{position:absolute;left:20%;right:20%;border-radius:4px;background:var(--good);}
+  .tcol .b.neg{background:var(--bad);}
+  .tlabels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:6px;
+    font-size:.75rem;color:var(--muted);text-align:center;}
+  .tlabels .sel{color:var(--accent);font-weight:700;}
+  details.more{margin-top:14px;}
+  details.more>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
+    font-size:.9375rem;font-weight:600;color:var(--accent);padding:4px 0;}
+  details.more>summary::-webkit-details-marker{display:none;}
+  details.more[open] .chev{transform:rotate(180deg);}
+  details.more .mini{margin-top:8px;}
 
-  @media (max-width:639px){
-    /* headline figures stay inside a half-width tile even when they get long */
-    .tile .val{font-size:var(--fs-lg);}
-  }
-  @media (max-width:560px){
-    .pl-table .col-detail{display:none;}
-    .pool-table th,.pool-table td,
-    .exp-table th,.exp-table td,
-    .btw-table th,.btw-table td{padding:var(--s2) var(--s1);font-size:var(--fs-xs);}
-    .btw-table td.btw-code{width:2.2em;}
-    /* On a phone the row wrapped but the NAME kept losing the fight to the two
-       selects, so every row read "Evers…". Give the name its own line and let the
-       controls share the one below. */
-    .tx-row{flex-wrap:wrap;row-gap:var(--s2);gap:var(--s2);}
-    .tx-date{order:1;width:auto;}
-    .tx-amt{order:2;margin-left:auto;width:auto;}
-    .tx-row button{order:3;}
-    .tx-main{order:4;flex:1 1 100%;min-width:100%;}
-    .tx-row select{order:5;flex:1 1 40%;max-width:none;min-width:0;}
-  }
+  /* ---------- cost groups ---------- */
+  .settings-head{display:flex;align-items:center;gap:6px;margin:-6px 0 6px -8px;}
+  .settings-head .card-title{margin:0;}
+  .cat-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;
+    border-bottom:1px solid var(--line);}
+  .cat-row:last-child{border-bottom:0;}
 
-  /* Motion reports state change; it is never the point. Strip movement when asked. */
+  /* ---------- login ---------- */
+  .login{max-width:400px;margin:40px auto;display:flex;flex-direction:column;gap:12px;}
+  .login h2{margin:0 0 4px;font-size:1.375rem;letter-spacing:-.015em;}
+  .login input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);
+    border-radius:12px;padding:12px 14px;}
+  .login input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;
+    border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:650;}
+  .err{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:.9375rem;}
+
+  /* ---------- loading ---------- */
+  .skel{border-radius:8px;background:var(--surface-3);animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{50%{opacity:.5;}}
+
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-      animation-duration:.01ms !important; animation-iteration-count:1 !important;
-      transition-duration:.01ms !important; scroll-behavior:auto !important;
-    }
-    button:active,nav.tabs button:active{transform:none;}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;}
   }
 </style>
 </head>
 <body>
 <div class="page">
-  <header class="app-header">
+  <header class="top">
     <h1 class="brand">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.2c1.7 0 1.7-1.5 3.3-1.5s1.7 1.5 3.4 1.5 1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5"/><path d="M2 20.5c1.7 0 1.7-1.5 3.3-1.5s1.7 1.5 3.4 1.5 1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5"/><path d="M7 12.6V6.2A2.2 2.2 0 0 1 11.4 6"/><path d="M16.6 11.8V6.2A2.2 2.2 0 0 0 12.2 6"/><path d="M7 9.3h9.6"/></svg></span>
-      <span>Win and Swim <b>Finance</b></span>
+      <span>Win and Swim</span>
     </h1>
     <span class="spacer"></span>
     <span id="who"></span>
   </header>
-  <div id="app"></div>
+  <main id="app"></main>
 </div>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -450,7 +271,6 @@
       var v = props[k];
       if (v == null || v === false) continue;
       if (k === "class") e.className = v;
-      else if (k === "html") e.innerHTML = v;
       else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
       else if (k.slice(0,2) === "on" && typeof v === "function") e.addEventListener(k.slice(2), v);
       else if (v === true) e.setAttribute(k, "");
@@ -465,68 +285,46 @@
     }
     return e;
   }
-  // ---------- icons ----------
-  // Inline stroked SVG on a 24 grid. Inline because an icon font or an emoji is a
-  // glyph lookup that can fail; these render identically everywhere and inherit
-  // currentColor, so they follow the theme for free.
+  function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
+
+  // ---------- icons (inline SVG, they follow currentColor) ----------
   var ICONS = {
-    dashboard:'<path d="M3 21h18"/><rect x="4" y="10.5" width="4" height="7.5" rx="1.2"/>'
-      + '<rect x="10" y="5" width="4" height="13" rx="1.2"/><rect x="16" y="13.5" width="4" height="4.5" rx="1.2"/>',
-    pool:'<path d="M2 16.4c1.7 0 1.7-1.5 3.3-1.5s1.7 1.5 3.4 1.5 1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5"/>'
+    core:'<path d="M2 16.4c1.7 0 1.7-1.5 3.3-1.5s1.7 1.5 3.4 1.5 1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5"/>'
       + '<path d="M2 20.6c1.7 0 1.7-1.5 3.3-1.5s1.7 1.5 3.4 1.5 1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5"/>'
       + '<path d="M7 12.8V6.2A2.2 2.2 0 0 1 11.4 6"/><path d="M16.6 12V6.2A2.2 2.2 0 0 0 12.2 6"/><path d="M7 9.4h9.6"/>',
-    transactions:'<path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12"/>'
-      + '<path d="M3.6 6.5h.01M3.6 12h.01M3.6 17.5h.01"/>',
+    extras:'<path d="M12 3.8 3 8.3l9 4.5 9-4.5z"/><path d="M3 12.3l9 4.5 9-4.5"/><path d="M3 16.3l9 4.5 9-4.5"/>',
+    all:'<rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M15.5 15h2"/>'
+      + '<path d="M6.5 6.5v-.7A1.8 1.8 0 0 1 8.3 4h7.4a1.8 1.8 0 0 1 1.8 1.8v.7"/>',
     settings:'<path d="M4 7h9M18.5 7H20M4 17h2.5M11.5 17H20"/>'
       + '<circle cx="15.7" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/>',
-    analytics:'<path d="M3.5 3v16A1.5 1.5 0 0 0 5 20.5h15.5"/><path d="M7 15.5l4-4.8 3.3 2.9L20.5 7"/>',
-    close:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
-    edit:'<path d="M4.5 19.5h4L19 9a2.12 2.12 0 0 0-3-3L5.5 16.5v3Z"/><path d="M14.5 7.5 17.5 10.5"/>',
-    plus:'<path d="M12 5.5v13M5.5 12h13"/>',
     logout:'<path d="M9.5 20.5h-3a2.5 2.5 0 0 1-2.5-2.5v-12a2.5 2.5 0 0 1 2.5-2.5h3"/>'
-      + '<path d="M16 16.5l4.5-4.5L16 7.5M20.5 12H9.5"/>'
+      + '<path d="M16 16.5l4.5-4.5L16 7.5M20.5 12H9.5"/>',
+    left:'<path d="M14.5 6l-6 6 6 6"/>',
+    right:'<path d="M9.5 6l6 6-6 6"/>',
+    down:'<path d="M6 9.5l6 6 6-6"/>'
   };
   function icon(name, cls){
     var e = document.createElement("span");
     e.className = "icon" + (cls ? " " + cls : "");
     e.setAttribute("aria-hidden", "true");
-    e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"'
+    e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"'
       + ' stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || "") + '</svg>';
     return e;
   }
 
-  function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
-  function debounce(fn, ms){ var t; return function(){ clearTimeout(t); t=setTimeout(fn, ms); }; }
   var APP = document.getElementById("app");
   var WHO = document.getElementById("who");
 
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONTHS_LONG = ["January","February","March","April","May","June","July","August",
+                     "September","October","November","December"];
   var eurFmt = new Intl.NumberFormat("nl-NL", { style:"currency", currency:"EUR" });
+  var wholeEurFmt = new Intl.NumberFormat("nl-NL", { style:"currency", currency:"EUR",
+    minimumFractionDigits:0, maximumFractionDigits:0 });
   function fmtEUR(cents){ return eurFmt.format(cents / 100); }
-  function fmtDate(iso){
-    if (!iso) return "";
-    var p = String(iso).split("-");
-    return p.length === 3 ? p[2] + " " + MONTHS[Number(p[1])-1] + " " + p[0].slice(2) : iso;
-  }
-  function todayISO(){ return new Date().toISOString().slice(0,10); }
-
-  // ---------- chart palette (validated with the dataviz palette validator) ----------
-  var VIZ = {
-    income:"#0b6e88", expense:"#cf5a22", profit:"#0b6e4f",
-    muted:"#6d8593", grid:"#1e313a", baseline:"#314854", text:"#7f9ba8", surface:"#111e25",
-    slots:["#0b6e88","#1a9e74","#c98a00","#2f7d32","#5b4bb8","#cf4b43","#c2688f","#cf5a22"],
-    uncategorized:"#7e97a4", other:"#c3d1da"
-  };
-  // Re-read the chart roles from CSS on every render so light and dark stay in step
-  // with the rest of the page instead of drifting into their own palette.
-  function readViz(){
-    var cs = getComputedStyle(document.documentElement);
-    ["income","expense","profit","muted","grid","baseline","text"].forEach(function(k){
-      var v = cs.getPropertyValue("--viz-" + k).trim();
-      if (v) VIZ[k] = v;
-    });
-    var sf = cs.getPropertyValue("--surface").trim();
-    if (sf) VIZ.surface = sf;
+  function fmtDay(iso){ return Number(iso.slice(8,10)) + " " + MONTHS[Number(iso.slice(5,7)) - 1] + " " + iso.slice(0,4); }
+  function isoDay(d){
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
   // ---------- config / client ----------
@@ -537,93 +335,88 @@
 
   // ---------- state ----------
   var session = null;
-  var data = { categories:[], rules:[], transactions:[] };
-  var view = { name:"dashboard" };
+  var data = { categories:[], transactions:[] };
   var now = new Date();
-  // Opens on the current month, never the whole year.
-  var filters = { year: now.getFullYear(), month: now.getMonth(), categoryId: "", search: "", uncategorizedOnly: false };
+  // Opens on the current month. month null = the whole year.
+  var filters = { year: now.getFullYear(), month: now.getMonth() };
+  var lastMonth = now.getMonth();
+  var loginError = "";
+  var showSettings = false, poolOpen = false, btwOpen = false;
+
+  // The three views. The one last opened comes back next time (this device only).
+  var PILLARS = {
+    core:   { tab:"W&S profit",   title:"Win and Swim profit",  icon:"core" },
+    extras: { tab:"After extras", title:"Profit after extras",  icon:"extras" },
+    all:    { tab:"All sources",  title:"All sources",          icon:"all" }
+  };
+  var PILLAR_KEY = "wsfin.pillar.v1";
+  var pillar = "core";
+  try { var savedPillar = localStorage.getItem(PILLAR_KEY); if (PILLARS[savedPillar]) pillar = savedPillar; } catch(e){}
+  function setPillar(p){
+    pillar = p; poolOpen = false;
+    try { localStorage.setItem(PILLAR_KEY, p); } catch(e){}
+    render();
+    window.scrollTo(0, 0);
+  }
+
   // An installed app can sit in the background for days; when it comes back in a new
-  // calendar month, the picker moves to that month too. Returns true when it moved.
+  // calendar month, the view moves to that month too. Returns true when it moved.
   var openedYm = now.getFullYear() * 12 + now.getMonth();
   function followCalendar(){
     var d = new Date(), ym = d.getFullYear() * 12 + d.getMonth();
     if (ym === openedYm) return false;
     now = d; openedYm = ym;
-    filters.year = d.getFullYear(); filters.month = d.getMonth();
+    openOnLatest();
     return true;
   }
-  var txLimit = 100;
-  var charts = {};
-  var loginError = "";
-  var addingManual = false;
-  var editingTxId = null;
-
-  function nav(name){
-    view = { name:name };
-    txLimit = 100;
-    render();
+  // The current month until its first rows are booked; before that, the month just closed.
+  function openOnLatest(){
+    var ym = now.getFullYear() * 12 + now.getMonth();
+    var booked = data.transactions.some(function(t){ return inPL(t) && ymOf(t) === ym; });
+    if (!booked && data.transactions.length) ym -= 1;
+    filters.year = Math.floor(ym / 12); filters.month = ym % 12;
+    lastMonth = filters.month;
   }
 
   // ---------- data helpers ----------
-  // A transaction counts in the month of report_date when set (invoices paid
-  // in a different month than the one they cover), else its booking date.
+  // A row counts in the month of report_date when set (invoices paid in a different month
+  // than the one they cover), else its booking date.
   function txDate(t){ return t.report_date || t.booking_date; }
-  function shiftMonthISO(iso, shift){
-    var y = Number(iso.slice(0,4)), m = Number(iso.slice(5,7)) - 1 + shift, d = Number(iso.slice(8,10));
-    var ny = y + Math.floor(m / 12), nm = ((m % 12) + 12) % 12;
-    var last = new Date(ny, nm + 1, 0).getDate();
-    return ny + "-" + String(nm + 1).padStart(2, "0") + "-" + String(Math.min(d, last)).padStart(2, "0");
-  }
-  function monthDiff(a, b){
-    return (Number(b.slice(0,4)) - Number(a.slice(0,4))) * 12 + (Number(b.slice(5,7)) - Number(a.slice(5,7)));
-  }
   function catById(id){ return data.categories.find(function(c){ return c.id === id; }) || null; }
   function catName(id){ var c = catById(id); return c ? c.name : "Uncategorized"; }
-  // Categories flagged exclude_from_pl (transfers, loans, card-processor payouts that
-  // settle income counted elsewhere) are shown in lists but never hit profit math.
+  // Transfers (owner money, loans, card payouts that settle income counted elsewhere) never
+  // count. Neither does personal income: it only joins in the All sources view.
   function catExcluded(id){ var c = catById(id); return !!(c && c.exclude_from_pl); }
-  // Investment categories hold costs Vlad chose to make (equipment, a campaign, a course),
-  // not running costs. They count in Expenses and Profit like any cost; the Dashboard also
-  // shows the profit before them.
-  function catInvestment(id){ var c = catById(id); return !!(c && c.is_investment); }
+  function catCore(id){ var c = catById(id); return !!(c && c.is_core); }
+  function catPersonal(id){ var c = catById(id); return !!(c && c.is_personal); }
   function inPL(t){ return !catExcluded(t.category_id); }
-  // Which side of the P&L a row lands on goes by its category, not its sign: money back in
-  // a cost category (an insurance refund, a cancelled job ad, a bank credit) lowers that
-  // cost instead of showing up as income. Only rows with no category go by their sign.
-  // Profit is the same either way; this keeps a refund from inflating income AND costs.
+  // Named after its category, so the (public) code never says where the income comes from.
+  function personalLabel(){
+    var c = data.categories.find(function(x){ return x.is_personal; });
+    return c ? c.name : "Salary";
+  }
+  // The category decides the side, not the sign: money back in a cost category lowers that cost.
   function isCost(t){
     var c = catById(t.category_id);
     return c ? c.kind === "expense" : t.amount_cents < 0;
   }
-  // Flag rows that need a human decision after import: uncategorized, or a Friendship
-  // pool invoice whose covered month isn't set yet (pool bills are paid with a variable lag).
-  function needsReview(t){
-    if (t.category_id == null) return true;
-    var c = catById(t.category_id);
-    if (c && c.name === "Pool rental" && /friendship/i.test(t.counterparty_name || "") && !t.report_date) return true;
-    return false;
-  }
+
   // ---------- btw ----------
-  // Win and Swim was in the KOR (no btw charged, none deducted) until its 2026 turnover
-  // passed EUR 20.000. From the sale that crossed it, every sale carries btw and the btw on
-  // costs can be deducted. VAT_SINCE is that day; while it is null the app reads exactly as
-  // it did under the KOR. A row's btw comes from its own vat_code, else its category's.
-  // 2026-10-04: Eversports invoice 2000524 took 2026 turnover from EUR 19.907,20 to 20.002,15.
+  // KOR until 2026 turnover passed EUR 20.000 (invoice 2000524, 4 Oct 2026). From then on every
+  // sale carries btw and the btw on costs can be deducted. A row's btw comes from its own
+  // vat_code, else its category's.
   var VAT_SINCE = "2026-10-04";
   var VAT_CODES = {
-    none:     { label:"no btw",                             short:"no btw" },
-    nl9:      { label:"9% btw included",                    short:"btw 9%",  rate:9 },
-    nl21:     { label:"21% btw included",                   short:"btw 21%", rate:21 },
-    rc_eu:    { label:"btw shifted to us, EU supplier",     short:"verlegd EU",     rate:21, box:"4b" },
-    rc_world: { label:"btw shifted to us, non-EU supplier", short:"verlegd non-EU", rate:21, box:"4a" }
+    none:     {},
+    nl9:      { rate:9 },
+    nl21:     { rate:21 },
+    rc_eu:    { rate:21, box:"4b" },
+    rc_world: { rate:21, box:"4a" }
   };
   function catVatCode(id){ var c = catById(id); return c && VAT_CODES[c.vat_code] ? c.vat_code : "none"; }
   function vatCode(t){ return VAT_CODES[t.vat_code] ? t.vat_code : catVatCode(t.category_id); }
-  // The btw in a row, with the row's sign (a refund carries negative btw), or null when it has
-  // none: transfers, KOR-period rows, rows coded "no btw". vat_cents on a row overrides the
-  // calculation, e.g. in the month the KOR ended, when only part of a month carries btw.
-  // Shifted btw (verlegd) isn't inside the amount: it comes on top and is declared and
-  // deducted in the same return, so it never changes what a row costs.
+  // The btw in a row, with the row's sign, or null. vat_cents overrides the calculation.
+  // Shifted btw (verlegd) comes on top of the amount, so it never changes what a row costs.
   function vatOf(t){
     if (!inPL(t)) return null;
     var code = vatCode(t), c = VAT_CODES[code];
@@ -636,359 +429,164 @@
     return { code:code, rate:c.rate, box:c.box || null,
              vat: sign * vat, base: sign * (c.box ? gross : gross - vat) };
   }
-  // What a row is worth to the business: its amount without the btw inside it. Every income,
-  // cost and profit figure in the app goes through this, so from VAT_SINCE they're excl. btw.
+  // What a row is worth to the business: its amount without the btw inside it.
   function netCents(t){
     var v = vatOf(t);
     return v && !v.box ? t.amount_cents - v.vat : t.amount_cents;
   }
-  // A month that lies wholly after the KOR ended (its pool estimate then counts excl. btw).
-  function vatFullMonth(ym){ return !!VAT_SINCE && ym > VAT_SINCE.slice(0,7); }
 
-  function sortedCats(){
-    return data.categories.slice().sort(function(a,b){
-      var ra = a.exclude_from_pl ? 2 : a.kind==="income" ? 0 : 1;
-      var rb = b.exclude_from_pl ? 2 : b.kind==="income" ? 0 : 1;
-      return ra - rb || a.sort_order - b.sort_order || a.id - b.id;
+  // Sales count in the month they're booked to; btw on a cost counts when it was paid (never
+  // before its invoice). A hand-entered cost with no btw code (a pool estimate) waits until the
+  // real invoice is in.
+  function vatReturnDate(t){ return isCost(t) ? t.booking_date : txDate(t); }
+  function vatWaiting(t){
+    return isCost(t) && t.source === "manual" && !VAT_CODES[t.vat_code] && t.vat_cents == null;
+  }
+  function quarterBounds(year, n){
+    var m0 = (n - 1) * 3;
+    return { from: isoDay(new Date(year, m0, 1)), to: isoDay(new Date(year, m0 + 3, 0)),
+             due: isoDay(new Date(year, m0 + 4, 0)), label: "Q" + n + " " + year };
+  }
+  function vatReturn(from, to){
+    function box(){ return { base:0, vat:0 }; }
+    var r = { "1a":box(), "1b":box(), "4a":box(), "4b":box(), "5b":box(), waiting:0 };
+    data.transactions.forEach(function(t){
+      var v = vatOf(t);
+      if (!v) return;
+      var d = vatReturnDate(t);
+      if (d < from || d > to) return;
+      if (vatWaiting(t)){ r.waiting += -v.vat; return; }
+      if (v.box){
+        if (!isCost(t)) return;                 // shifted btw only ever comes with a purchase
+        r[v.box].base += -v.base; r[v.box].vat += -v.vat;
+        r["5b"].vat += -v.vat;
+      } else if (isCost(t)){
+        r["5b"].vat += -v.vat;
+      } else {
+        var s = v.rate === 21 ? r["1a"] : r["1b"];
+        s.base += v.base; s.vat += v.vat;
+      }
     });
+    return r;
   }
-  // color follows the category id (stable across filters), never its rank in a chart
-  function catColor(id){
-    if (id == null) return VIZ.uncategorized;
-    var ids = data.categories.map(function(c){ return c.id; }).sort(function(a,b){ return a-b; });
-    var i = ids.indexOf(id);
-    return i === -1 ? VIZ.other : VIZ.slots[i % VIZ.slots.length];
-  }
-  function txYears(){
-    var ys = {};
-    data.transactions.forEach(function(t){ ys[Number(txDate(t).slice(0,4))] = true; });
-    ys[now.getFullYear()] = true;
-    return Object.keys(ys).map(Number).sort(function(a,b){ return b-a; });
-  }
-
-  // ---------- money parsing ----------
-  // Rabobank "Bedrag": "+1.234,56" / "-12,50" (decimal comma, optional thousands dots)
-  function parseUserAmount(s){
-    s = String(s == null ? "" : s).trim().replace(/[€\s]/g, "");
-    if (!s) return null;
-    var lastComma = s.lastIndexOf(","), lastDot = s.lastIndexOf(".");
-    var dec = Math.max(lastComma, lastDot);
-    var intPart, fracPart;
-    if (dec === -1){ intPart = s; fracPart = ""; }
-    else {
-      // rightmost separator is the decimal one only if followed by 1-2 digits
-      fracPart = s.slice(dec + 1);
-      if (/^\d{1,2}$/.test(fracPart)){ intPart = s.slice(0, dec); }
-      else { intPart = s; fracPart = ""; }
-    }
-    intPart = intPart.replace(/[.,]/g, "");
-    if (!/^\d+$/.test(intPart)) return null;
-    return Number(intPart) * 100 + (fracPart ? Number((fracPart + "00").slice(0,2)) : 0);
-  }
-  // ---------- month helpers ----------
-  function monthLabel(ym){ return MONTHS[Number(ym.slice(5,7)) - 1] + " " + ym.slice(0,4); }
-  function monthShort(ym){ return MONTHS[Number(ym.slice(5,7)) - 1] + " '" + ym.slice(2,4); }
-  // ---------- rule engine ----------
-  function sortedRules(){
-    return data.rules.slice().sort(function(a,b){ return a.priority - b.priority || a.id - b.id; });
-  }
-  function matchRule(tx, rules){
-    for (var i=0;i<rules.length;i++){
-      var r = rules[i];
-      var hay = (r.match_field === "counterparty" ? tx.counterparty_name
-              : r.match_field === "description" ? tx.description
-              : tx.counterparty_name + " " + tx.description).toLowerCase();
-      if (r.keyword && hay.indexOf(r.keyword.toLowerCase()) !== -1) return r;
-    }
-    return null;
-  }
-  function ruleReportDate(tx, r){
-    return (r && r.shift_months) ? shiftMonthISO(tx.booking_date, r.shift_months) : null;
+  // The form takes whole euros: what you owe rounded down, what you deduct rounded up.
+  function eurDown(c){ return Math.floor(c / 100); }
+  function eurUp(c){ return Math.ceil(c / 100); }
+  function btwReturn(p){
+    var r = vatReturn(p.from, p.to);
+    var owed = ["1a","1b","4a","4b"].reduce(function(s,k){ return s + eurDown(r[k].vat); }, 0);
+    var back = eurUp(r["5b"].vat);
+    return { r:r, form5b:back, form5c:owed - back };
   }
 
-  // ---------- aggregations ----------
-  function txInYear(year){
-    var y = String(year);
-    return data.transactions.filter(function(t){ return txDate(t).slice(0,4) === y; });
-  }
-  function totals(txs){
-    var income = 0, expense = 0, investment = 0;
-    txs.forEach(function(t){
-      if (!inPL(t)) return;
-      if (isCost(t)){
-        expense += -netCents(t);
-        if (catInvestment(t.category_id)) investment += -netCents(t);
-      } else income += netCents(t);
-    });
-    var profit = income - expense;
-    return { income:income, expense:expense, profit:profit, investment:investment,
-             beforeInvestment: profit + investment,
-             margin: income > 0 ? (profit/income)*100 : null };
-  }
-  // expense totals per category (net of refunds), sorted desc, tail beyond 7 folded into
-  // "Other". A category whose refunds outweigh its costs has no slice to draw, so it's left out.
-  function categoryBreakdown(txs){
-    var by = {};
-    txs.forEach(function(t){
-      if (!inPL(t) || !isCost(t)) return;
-      var k = t.category_id == null ? "null" : String(t.category_id);
-      by[k] = (by[k] || 0) + (-netCents(t));
-    });
-    var items = Object.keys(by).map(function(k){
-      return { categoryId: k === "null" ? null : Number(k),
-               label: k === "null" ? "Uncategorized" : catName(Number(k)),
-               total: by[k] };
-    }).filter(function(x){ return x.total > 0; })
-      .sort(function(a,b){ return b.total - a.total; });
-    if (items.length > 8){
-      var head = items.slice(0,7);
-      var rest = items.slice(7).reduce(function(s,x){ return s + x.total; }, 0);
-      head.push({ categoryId:"other", label:"Other", total:rest });
-      return head;
-    }
-    return items;
-  }
-  // Full (uncollapsed) expense breakdown for a set of transactions — every category, net of
-  // refunds, biggest first. A category whose refunds outweigh its costs comes out negative.
-  function expenseBreakdownFull(txs){
-    var by = {};
-    txs.forEach(function(t){
-      if (!inPL(t) || !isCost(t)) return;
-      var k = t.category_id == null ? "null" : String(t.category_id);
-      by[k] = (by[k] || 0) + (-netCents(t));
-    });
-    return Object.keys(by).map(function(k){
-      return { label: k === "null" ? "Uncategorized" : catName(Number(k)), total: by[k] };
-    }).filter(function(x){ return x.total !== 0; })
-      .sort(function(a,b){ return b.total - a.total; });
-  }
-  // Readable expense table (Expense | Amount | Share-bar) for the selected period — reads top-to-bottom, no side scroll.
-  // The total is net, so it matches the Expenses tile; shares are of what was actually spent.
-  function expenseTable(txs){
-    var items = expenseBreakdownFull(txs);
-    if (!items.length) return h("div",{class:"empty"},"No expenses in this period.");
-    var grand = items.reduce(function(s,x){ return s + x.total; }, 0);
-    var spent = items.reduce(function(s,x){ return s + Math.max(0, x.total); }, 0);
-    return h("table",{class:"pl-table exp-table"},
-      h("thead",null,h("tr",null,
-        h("th",null,"Expense"), h("th",null,"Amount"), h("th",{class:"share"},"Share"))),
-      h("tbody",null,
-        items.map(function(x){
-          if (x.total < 0) return h("tr",null,
-            h("td",null, x.label),
-            h("td",{class:"amt-pos"}, fmtEUR(x.total)),
-            h("td",{class:"share muted"}, "money back"));
-          var pct = spent ? x.total / spent * 100 : 0;
-          return h("tr",null,
-            h("td",null, x.label),
-            h("td",null, fmtEUR(x.total)),
-            h("td",{class:"share"}, h("div",{class:"bar-wrap"},
-              h("div",{class:"bar-track"}, h("div",{class:"bar-fill", style:"width:" + pct.toFixed(1) + "%"})),
-              h("span",{class:"bar-pct"}, pct.toFixed(0) + "%"))));
-        }),
-        h("tr",{class:"total"},
-          h("td",null,"Total"),
-          h("td",null, fmtEUR(grand)),
-          h("td",{class:"share"},""))
-      ));
-  }
-
-  // ---------- pool rent estimator ----------
-  // Source of truth: "Bijlage 2" of the Gebruikersovereenkomst with Stichting Friendship
-  // Sports Centre (signed 27-08-2026, sportjaar 2026/2027). Its tariffs are per lane per
-  // hour and EXCLUDE btw. The contract's own "Bedrag" column is exactly lanes x hours x
-  // the per-lane rate (Mon/Thu 2 x EUR 56,20 = EUR 112,40; Sat 2h = EUR 224,80), so the
-  // estimate below reproduces the contract line for line.
-  var POOL_KEY = "wsfin.pool.v1";
-  var DOW_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  var DOW_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  var POOL_CONTRACT = {
-    season: "2026 / 2027",
-    pool: "Wedstrijdbad",
-    start: "2026-09-03",          // donderdag 03 september 2026
-    end:   "2027-07-11",          // zondag 11 juli 2027
-    laneRateCents: 5620,          // EUR 56,20 per baan per uur, excl. btw (geindexeerd)
-    vatPct: 9,                    // bijlage tariffs are excl. btw; Friendship invoices add 9% (confirmed by Vlad, Sep 2026)
+  // ---------- pool contract ----------
+  // Bijlage 2 of the Gebruikersovereenkomst with Stichting Friendship Sports Centre (signed
+  // 27-08-2026, sportjaar 2026/2027). Tariffs per lane per hour, excl. btw; Friendship adds 9%.
+  var POOL = {
+    start: "2026-09-03", end: "2027-07-11",
+    laneRateCents: 5620, vatPct: 9,
     slots: [
-      { dow:1, time:"18:30–19:30", hours:1, lanes:2, ref:"22157" },
-      { dow:4, time:"19:30–20:30", hours:1, lanes:2, ref:"22155" },
-      { dow:6, time:"16:00–18:00", hours:2, lanes:2, ref:"22156" }
+      { dow:1, hours:1, lanes:2 },   // Mon 18:30-19:30
+      { dow:4, hours:1, lanes:2 },   // Thu 19:30-20:30
+      { dow:6, hours:2, lanes:2 }    // Sat 16:00-18:00
     ],
-    // School holidays are swum through — except the Christmas break, which is struck out
-    // in the bijlage's "wordt er wel gezwommen" list.
-    breaks: [
-      { from:"2026-12-19", to:"2027-01-03", label:"Kerstvakantie — no swimming" }
-    ],
-    // Days the centre itself is shut.
-    closed: [
-      { date:"2026-12-25", label:"1e kerstdag" },
-      { date:"2026-12-26", label:"2e kerstdag" },
-      { date:"2027-01-01", label:"Nieuwjaarsdag" },
-      { date:"2027-03-28", label:"1e Paasdag" },
-      { date:"2027-03-29", label:"2e Paasdag" },
-      { date:"2027-04-27", label:"Koningsdag" },
-      { date:"2027-05-06", label:"Hemelvaartsdag" },
-      { date:"2027-05-16", label:"1e Pinksterdag" },
-      { date:"2027-05-17", label:"2e Pinksterdag" }
-    ],
-    // Holidays we DO swim through — reference only, they cost the normal rate.
-    swimHolidays: [
-      { from:"2026-10-10", to:"2026-10-18", label:"Herfstvakantie" },
-      { from:"2027-02-20", to:"2027-02-28", label:"Voorjaarsvakantie" },
-      { from:"2027-04-24", to:"2027-05-02", label:"Meivakantie" },
-      { from:"2027-07-10", to:"2027-08-22", label:"Zomervakantie" }
-    ]
+    // School holidays are swum through, except Christmas; plus the days the centre is shut.
+    breaks: [ { from:"2026-12-19", to:"2027-01-03" } ],
+    closed: ["2026-12-25","2026-12-26","2027-01-01","2027-03-28","2027-03-29","2027-04-27",
+             "2027-05-06","2027-05-16","2027-05-17"]
   };
-
-  var poolCfg = null, poolEditing = false;
-  function poolClone(o){ return JSON.parse(JSON.stringify(o)); }
-  function getPoolCfg(){
-    if (poolCfg) return poolCfg;
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(POOL_KEY) || "null"); } catch(e){}
-    poolCfg = (saved && saved.start && saved.end && saved.slots && saved.slots.length)
-      ? saved : poolClone(POOL_CONTRACT);
-    return poolCfg;
-  }
-  function savePoolCfg(){ try { localStorage.setItem(POOL_KEY, JSON.stringify(poolCfg)); } catch(e){} }
-  function resetPoolCfg(){
-    poolCfg = poolClone(POOL_CONTRACT);
-    try { localStorage.removeItem(POOL_KEY); } catch(e){}
-  }
-  function poolCustomised(){ try { return !!localStorage.getItem(POOL_KEY); } catch(e){ return false; } }
-
-  function poolVat(cfg){ return Math.max(0, Number(cfg.vatPct) || 0); }
-  function poolGross(cents, cfg){ return cents + Math.round(cents * poolVat(cfg) / 100); }
-  function slotNet(s, cfg){
-    return Math.round((Number(s.hours)||0) * (Number(s.lanes)||0) * (Number(cfg.laneRateCents)||0));
-  }
-  function poolWeekNet(cfg){
-    return (cfg.slots || []).reduce(function(sum, s){ return sum + slotNet(s, cfg); }, 0);
-  }
-
-  // Walk the season one day at a time: a day is billed when it matches a booked slot and
-  // falls neither inside a no-swim break nor on the centre's closed list.
-  function poolPlan(cfg){
-    var out = { months:[], byMonth:{}, skipped:[], totalNet:0, totalHours:0, totalSessions:0 };
-    var t = Date.parse(cfg.start + "T00:00:00Z"), endT = Date.parse(cfg.end + "T00:00:00Z");
-    if (isNaN(t) || isNaN(endT) || t > endT) return out;
+  function poolGross(cents){ return cents + Math.round(cents * POOL.vatPct / 100); }
+  // Walk the season a day at a time: a day is billed when it has a booked slot and falls
+  // neither in a break nor on a closed day.
+  function poolPlan(){
+    var out = { months:[], byMonth:{} };
+    var t = Date.parse(POOL.start + "T00:00:00Z"), endT = Date.parse(POOL.end + "T00:00:00Z");
     for (var guard = 0; t <= endT && guard < 2000; t += 86400000, guard++){
       var d = new Date(t), iso = d.toISOString().slice(0,10), dow = d.getUTCDay();
-      var slots = (cfg.slots || []).filter(function(s){ return Number(s.dow) === dow; });
+      var slots = POOL.slots.filter(function(s){ return s.dow === dow; });
       if (!slots.length) continue;
-      var brk  = (cfg.breaks || []).filter(function(b){ return iso >= b.from && iso <= b.to; })[0];
-      var shut = (cfg.closed || []).filter(function(c){ return c.date === iso; })[0];
-      if (brk || shut){
-        out.skipped.push({ date:iso, dow:dow, kind: brk ? "break" : "closed",
-                           why: brk ? brk.label : (shut.label || "centre closed"),
-                           savedCents: slots.reduce(function(s,x){ return s + slotNet(x, cfg); }, 0) });
-        continue;
-      }
+      if (POOL.breaks.some(function(b){ return iso >= b.from && iso <= b.to; })) continue;
+      if (POOL.closed.indexOf(iso) > -1) continue;
       var ym = iso.slice(0,7), m = out.byMonth[ym];
-      if (!m){ m = out.byMonth[ym] = { ym:ym, perDow:{}, sessions:0, hours:0, netCents:0 }; out.months.push(m); }
+      if (!m){ m = out.byMonth[ym] = { ym:ym, sessions:0, hours:0, netCents:0 }; out.months.push(m); }
       slots.forEach(function(s){
-        m.perDow[dow] = (m.perDow[dow] || 0) + 1;
         m.sessions++;
-        m.hours += Number(s.hours) || 0;
-        m.netCents += slotNet(s, cfg);
-        out.totalSessions++;
-        out.totalHours += Number(s.hours) || 0;
-        out.totalNet += slotNet(s, cfg);
+        m.hours += s.hours;
+        m.netCents += s.hours * s.lanes * POOL.laneRateCents;
       });
     }
-    out.months.sort(function(a,b){ return a.ym < b.ym ? -1 : 1; });
     return out;
   }
-
   function poolCategoryIds(){
     return data.categories.filter(function(c){
       return c.kind === "expense" && /pool|zwembad|baanhuur/i.test(c.name);
     }).map(function(c){ return c.id; });
   }
-  // What the pool has actually cost, by the month each invoice counts in (report_date).
-  function poolActualByMonth(){
-    var ids = poolCategoryIds();
-    var out = {};
-    if (!ids.length) return out;
+  // What has been booked for the pool per month, and how sure it is: paid from the bank,
+  // invoice in (a hand entry with a btw code), or still the contract estimate.
+  var POOL_RANK = { estimate:0, invoice:1, paid:2 };
+  var POOL_WORD = { estimate:"estimate", invoice:"invoiced", paid:"paid" };
+  function poolBooked(){
+    var ids = poolCategoryIds(), out = {};
     data.transactions.forEach(function(t){
       if (ids.indexOf(t.category_id) === -1) return;
-      var ym = txDate(t).slice(0,7);
-      out[ym] = (out[ym] || 0) + (-t.amount_cents);
+      var ym = txDate(t).slice(0,7), o = out[ym] || (out[ym] = { gross:0, kind:"estimate" });
+      o.gross += -t.amount_cents;
+      var k = t.source === "import" ? "paid" : (VAT_CODES[t.vat_code] ? "invoice" : "estimate");
+      if (POOL_RANK[k] > POOL_RANK[o.kind]) o.kind = k;
     });
     return out;
   }
 
-  // Closed days / breaks round-trip through plain text so they stay editable without SQL.
-  function poolClosedToText(list){
-    return (list || []).map(function(c){ return c.date + "  " + (c.label || ""); }).join("\n");
-  }
-  function poolTextToClosed(s){
-    return String(s).split(/\r?\n/).map(function(l){
-      var m = l.trim().match(/^(\d{4}-\d{2}-\d{2})\s*(.*)$/);
-      return m ? { date:m[1], label:m[2].trim() } : null;
-    }).filter(Boolean);
-  }
-  function poolBreaksToText(list){
-    return (list || []).map(function(b){ return b.from + ".." + b.to + "  " + (b.label || ""); }).join("\n");
-  }
-  function poolTextToBreaks(s){
-    return String(s).split(/\r?\n/).map(function(l){
-      var m = l.trim().match(/^(\d{4}-\d{2}-\d{2})\s*\.\.\s*(\d{4}-\d{2}-\d{2})\s*(.*)$/);
-      return m ? { from:m[1], to:m[2], label:m[3].trim() } : null;
-    }).filter(Boolean);
-  }
-
-  // ---------- break-even tracker ----------
-  // "Is the revenue keeping up with what this costs?" The pool half of the answer is known
-  // months before the invoice arrives, so a month's pool cost is the real invoice once it
-  // has landed and the contract estimate until then — never both, so a late invoice can't
-  // double-count. Everything else is what has actually been booked to that month.
-  function breakEven(year){
-    var cfg = getPoolCfg(), plan = poolPlan(cfg), poolIds = poolCategoryIds();
-    var y = String(year), rows = {};
-    function row(ym){
-      return rows[ym] || (rows[ym] = { ym:ym, revenue:0, other:0, poolActual:0, poolEst:0 });
+  // ---------- the money of a period, split the way the three views read it ----------
+  function money(txs){
+    var m = { income:0, core:0, extra:0, salary:0, lines:{}, any:false, anyPersonal:false };
+    function add(group, id, cents){
+      var k = group + ":" + (id == null ? "u" : id);
+      var l = m.lines[k] || (m.lines[k] = { group:group, id:id, label:catName(id), cents:0 });
+      l.cents += cents;
     }
-    data.transactions.forEach(function(t){
+    txs.forEach(function(t){
+      if (catPersonal(t.category_id)){
+        m.salary += t.amount_cents; m.anyPersonal = true;
+        add("salary", t.category_id, t.amount_cents);
+        return;
+      }
       if (!inPL(t)) return;
-      var ym = txDate(t).slice(0,7);
-      if (ym.slice(0,4) !== y) return;
-      var r = row(ym), n = netCents(t);
-      if (!isCost(t)) r.revenue += n;
-      else if (poolIds.indexOf(t.category_id) > -1) r.poolActual += -n;
-      else r.other += -n;
+      m.any = true;
+      var n = netCents(t);
+      if (!isCost(t)){ m.income += n; add("income", t.category_id, n); }
+      else if (catCore(t.category_id)){ m.core += -n; add("core", t.category_id, -n); }
+      else { m.extra += -n; add("extra", t.category_id, -n); }   // anything not marked mandatory
     });
-    // once btw can be deducted, the pool's 9% comes back, so the estimate is the bare tariff
-    plan.months.forEach(function(m){
-      if (m.ym.slice(0,4) === y) row(m.ym).poolEst = vatFullMonth(m.ym) ? m.netCents : poolGross(m.netCents, cfg);
-    });
-    return Object.keys(rows).sort().map(function(ym){
-      var r = rows[ym];
-      r.estimated = r.poolActual <= 0 && r.poolEst > 0;
-      r.pool  = r.poolActual > 0 ? r.poolActual : r.poolEst;
-      r.costs = r.pool + r.other;
-      r.gap   = r.revenue - r.costs;
-      return r;
-    }).filter(function(r){ return r.revenue || r.costs; });
+    m.profit = {
+      core:   m.income - m.core,
+      extras: m.income - m.core - m.extra,
+      all:    m.income - m.core + m.salary
+    };
+    return m;
   }
-
-  // Revenue fills the bar; the notch is break-even. Both are scaled to whichever is bigger,
-  // so a month that clears its costs shows the notch sitting inside a full green bar.
-  // Explanations live behind a toggle rather than on the screen: the numbers are
-  // what you read every day, the reasoning is what you read once.
-  function noteToggle(label, lines){
-    var d = h("details",{class:"note-toggle"}, h("summary",null,label));
-    lines.filter(Boolean).forEach(function(t){ d.append(h("div",{class:"pool-note"}, t)); });
+  function linesOf(m, group){
+    return Object.keys(m.lines).map(function(k){ return m.lines[k]; })
+      .filter(function(l){ return l.group === group && l.cents !== 0; })
+      .sort(function(a,b){ return b.cents - a.cents; });
+  }
+  function ymOf(t){ var d = txDate(t); return Number(d.slice(0,4)) * 12 + Number(d.slice(5,7)) - 1; }
+  function inPeriodYm(ym){   // ym as "YYYY-MM"
+    if (Number(ym.slice(0,4)) !== filters.year) return false;
+    return filters.month == null || Number(ym.slice(5,7)) - 1 === filters.month;
+  }
+  function periodTx(){
+    return data.transactions.filter(function(t){ return inPeriodYm(txDate(t).slice(0,7)); });
+  }
+  // The period is still open while the bank statements don't reach its last day.
+  function lastBankDate(){
+    var d = "";
+    data.transactions.forEach(function(t){ if (t.source === "import" && t.booking_date > d) d = t.booking_date; });
     return d;
   }
-
-  function beBar(revenue, costs, big){
-    var max = Math.max(revenue, costs, 1);
-    var ok = revenue >= costs;
-    return h("div",{class:"be-bar" + (big ? " big" : "")},
-      h("div",{class:"be-fill " + (ok ? "ok" : "short"),
-               style:{ width: Math.min(100, revenue / max * 100).toFixed(1) + "%" }}),
-      h("div",{class:"be-mark", style:{ left: Math.min(100, costs / max * 100).toFixed(1) + "%" }}));
+  function periodEnd(){
+    return filters.month == null ? filters.year + "-12-31" : isoDay(new Date(filters.year, filters.month + 1, 0));
   }
 
   // ---------- supabase calls ----------
@@ -1007,29 +605,20 @@
   }
   async function loadAll(){
     if (!sb || !session) return;
-    var res = await Promise.all([
-      sb.from("categories").select("*"),
-      sb.from("rules").select("*")
-    ]);
-    var firstErr = res.find(function(r){ return r.error; });
-    if (firstErr) throw firstErr.error;
-    data.categories = res[0].data || [];
-    data.rules = res[1].data || [];
+    var c = await sb.from("categories").select("*");
+    if (c.error) throw c.error;
+    data.categories = c.data || [];
     data.transactions = await fetchAllTransactions();
   }
-
   var refreshing = false;
   async function refresh(){
     followCalendar();
     if (!sb || !session || refreshing) return;
-    var ae = document.activeElement;
-    if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT")) return;
     refreshing = true;
     try{ await loadAll(); render(); }
     catch(e){ console.warn("refresh failed", e); }
     finally{ refreshing = false; }
   }
-
   async function mutate(promiseFactory){
     if (!session){ alert("You are logged out."); return false; }
     try{
@@ -1044,57 +633,6 @@
     }
   }
 
-  function setTxCategory(id, categoryId){
-    var upd = { category_id: categoryId };
-    // Marking a cost as an investment only changes where it's reported, never its btw: a row
-    // that took its btw from its old category keeps that code when it moves to an investment
-    // category whose default differs.
-    var t = data.transactions.find(function(x){ return x.id === id; });
-    if (t && catInvestment(categoryId) && t.category_id != null && !catExcluded(t.category_id) &&
-        !VAT_CODES[t.vat_code]){
-      var was = vatOf(t), will = vatOf(Object.assign({}, t, { category_id: categoryId }));
-      if ((was ? was.code : "") !== (will ? will.code : "")) upd.vat_code = catVatCode(t.category_id);
-    }
-    return mutate(function(){ return sb.from("transactions").update(upd).eq("id", id); });
-  }
-  function setTxReportDate(id, reportDate){
-    return mutate(function(){ return sb.from("transactions").update({ report_date: reportDate }).eq("id", id); });
-  }
-  function setTxVatCode(id, code){
-    return mutate(function(){ return sb.from("transactions").update({ vat_code: code }).eq("id", id); });
-  }
-  function deleteTx(id){
-    return mutate(function(){ return sb.from("transactions").delete().eq("id", id); });
-  }
-
-  async function applyRulesToUncategorized(){
-    var rules = sortedRules();
-    var plain = {};      // categoryId -> [txId] (rules without a month shift, batched)
-    var shifted = [];    // per-transaction updates when the rule shifts the month
-    data.transactions.forEach(function(t){
-      if (t.category_id != null) return;
-      var r = matchRule(t, rules);
-      if (!r) return;
-      if (r.shift_months){
-        shifted.push({ id: t.id, category_id: r.category_id, report_date: ruleReportDate(t, r) });
-      } else {
-        (plain[r.category_id] = plain[r.category_id] || []).push(t.id);
-      }
-    });
-    var cids = Object.keys(plain);
-    var n = shifted.length + cids.reduce(function(s,k){ return s + plain[k].length; }, 0);
-    if (!n){ alert("No uncategorized transactions matched any rule."); return; }
-    await mutate(function(){
-      var calls = cids.map(function(cid){
-        return sb.from("transactions").update({ category_id: Number(cid) }).in("id", plain[cid]);
-      }).concat(shifted.map(function(u){
-        return sb.from("transactions").update({ category_id: u.category_id, report_date: u.report_date }).eq("id", u.id);
-      }));
-      return Promise.all(calls).then(function(rs){ return rs.find(function(r){ return r.error; }) || { error:null }; });
-    });
-    alert("Categorized " + n + " transaction" + (n===1?"":"s") + " using your rules.");
-  }
-
   // ---------- auth ----------
   async function signIn(email, password){
     loginError = "";
@@ -1103,7 +641,7 @@
   }
   async function signOut(){
     await sb.auth.signOut();
-    data = { categories:[], rules:[], transactions:[], imports:[] };
+    data = { categories:[], transactions:[] };
   }
 
   // ---------- header ----------
@@ -1111,1158 +649,384 @@
     clear(WHO);
     if (!sb || !session) return;
     WHO.append(
-      h("span",{class:"small muted who-email"}, session.user.email),
-      h("button",{class:"ghost small","aria-label":"Log out", onclick: signOut },
-        icon("logout"), h("span",{class:"who-label"},"Log out"))
-    );
+      h("button",{class:"icon-btn" + (showSettings ? " on" : ""), "aria-label":"Cost groups", title:"Cost groups",
+        "aria-pressed": String(showSettings),
+        onclick:function(){ showSettings = !showSettings; render(); window.scrollTo(0, 0); }}, icon("settings")),
+      h("button",{class:"icon-btn","aria-label":"Log out", title:"Log out", onclick:signOut}, icon("logout")));
   }
-
-  // ---------- charts ----------
-  function destroyCharts(){
-    Object.keys(charts).forEach(function(k){ try{ charts[k].destroy(); }catch(e){} });
-    charts = {};
-  }
-  function renderChart(id, cfg){
-    if (window.Chart){
-      if (!Chart.defaults.__wsFont){
-        Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-        Chart.defaults.font.size = 11;
-        Chart.defaults.__wsFont = true;
-      }
-      // Chart.js falls back to #666 for any label it draws itself — legends built by
-      // generateLabels never see plugins.legend.labels.color, so set the global too.
-      Chart.defaults.color = VIZ.text;
-      Chart.defaults.borderColor = VIZ.grid;
-    }
-    var el = document.getElementById(id);
-    if (!el || !window.Chart) return;
-    charts[id] = new Chart(el, cfg);
-  }
-  function baseScales(eur){
-    return {
-      x: { grid: { display:false }, border: { color: VIZ.baseline },
-           ticks: { color: VIZ.muted } },
-      y: { grid: { color: VIZ.grid }, border: { display:false },
-           ticks: { color: VIZ.muted,
-             callback: eur ? function(v){ return "€" + (Math.abs(v) >= 1000 ? (v/1000) + "k" : v); }
-                           : function(v){ return v + "%"; } } }
-    };
-  }
-  var tooltipEUR = {
-    callbacks: { label: function(c){
-      return " " + c.dataset.label + ": " + fmtEUR(Math.round(c.parsed.y * 100));
-    } }
-  };
 
   // ---------- render ----------
   function render(){
-    readViz();
     renderWho();
-    destroyCharts();
     clear(APP);
-
     if (!configured){
-      APP.append(h("div",{class:"card stack"},
-        h("h2",null,"Almost there — needs setup"),
-        h("p",{class:"muted"},"This app isn't connected to its database yet. Open ", h("b",null,"config.js"),
-          " and fill in your Supabase project URL and anon key (see ", h("b",null,"SETUP.md"), ").")
-      ));
+      APP.append(h("div",{class:"card"}, "Not connected to the database yet: fill in config.js (see SETUP.md)."));
       return;
     }
     if (!window.supabase){
-      APP.append(h("div",{class:"card"}, h("p",null,"Couldn't load the database library. Check your internet connection and reload.")));
+      APP.append(h("div",{class:"card"}, "Couldn't load the database library. Check the connection and reload."));
       return;
     }
-    // hard login gate: nothing renders without a session
-    if (!session){ return renderLogin(); }
+    if (!session) return renderLogin();            // nothing renders without a session
+    if (showSettings) return renderSettings();
 
-    var reviewCount = data.transactions.filter(needsReview).length;
-    APP.append(h("nav",{class:"tabs"},
-      ["dashboard","pool","analytics","transactions","settings"].map(function(n){
-        var btn = h("button",{class: view.name===n ? "active" : "",
-                              "aria-current": view.name===n ? "page" : false,
-                              onclick:function(){ nav(n); }},
-          icon(n), h("span",null, n.charAt(0).toUpperCase() + n.slice(1)));
-        if (n === "transactions" && reviewCount)
-          btn.append(h("span",{class:"badge warn"}, String(reviewCount)));
-        return btn;
-      })
-    ));
+    APP.append(h("nav",{class:"tabs","aria-label":"Views"},
+      Object.keys(PILLARS).map(function(id){
+        var p = PILLARS[id];
+        return h("button",{"aria-current": pillar === id ? "page" : false,
+                           onclick:function(){ if (pillar !== id) setPillar(id); }},
+          icon(p.icon), h("span",null, p.tab));
+      })));
 
-    if (view.name === "pool") return renderPool();
-    if (view.name === "analytics") return renderAnalytics();
-    if (view.name === "transactions") return renderTransactions();
-    if (view.name === "settings") return renderSettings();
-    return renderDashboard();
+    if (!data.transactions.length){
+      APP.append(h("div",{class:"card empty"},"No data yet."));
+      return;
+    }
+    APP.append(periodBar());
+    var m = money(periodTx());
+    APP.append(heroCard(m));
+    var b = btwBox();
+    if (b) APP.append(b);
+    APP.append(breakdownCard(m));
+    APP.append(monthsCard());
   }
 
   function renderLogin(){
-    var email = h("input",{type:"email",placeholder:"email",autocomplete:"username"});
-    var pass = h("input",{type:"password",placeholder:"password",autocomplete:"current-password"});
+    var email = h("input",{type:"email",placeholder:"Email",autocomplete:"username","aria-label":"Email"});
+    var pass = h("input",{type:"password",placeholder:"Password",autocomplete:"current-password","aria-label":"Password"});
     function go(){ signIn(email.value, pass.value); }
-    APP.append(h("div",{class:"card stack",style:{maxWidth:"420px",margin:"40px auto"}},
+    APP.append(h("div",{class:"card login"},
       h("h2",null,"Log in"),
-      h("p",{class:"muted small"},"Private finance dashboard for Win and Swim."),
       email, pass,
       loginError ? h("div",{class:"err"}, loginError) : null,
-      h("div",{class:"row"}, h("button",{class:"primary", onclick:go },"Log in"))
-    ));
-    pass.addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
-    setTimeout(function(){ email.focus(); },0);
+      h("button",{class:"btn", onclick:go},"Log in")));
+    pass.addEventListener("keydown",function(e){ if (e.key === "Enter") go(); });
+    setTimeout(function(){ email.focus(); }, 0);
   }
 
-  // ----- dashboard -----
-  function renderDashboard(){
-    var years = txYears();
-    if (years.indexOf(filters.year) === -1) filters.year = years[0];
-
-    // filter row: year + month
-    var ysel = h("select",null, years.map(function(y){ return h("option",{value:String(y)}, String(y)); }));
-    ysel.value = String(filters.year);
-    ysel.addEventListener("change", function(){ filters.year = Number(ysel.value); render(); });
-    var msel = h("select",null,
-      h("option",{value:""},"Whole year"),
-      MONTHS.map(function(m,i){ return h("option",{value:String(i)}, m); }));
-    msel.value = filters.month == null ? "" : String(filters.month);
-    msel.addEventListener("change", function(){ filters.month = msel.value === "" ? null : Number(msel.value); render(); });
-    APP.append(h("div",{class:"filters"}, ysel, msel));
-
-    if (!data.transactions.length){
-      APP.append(h("div",{class:"card empty"},
-        "No transactions yet. Go to ", h("a",{class:"link",href:"#",onclick:function(e){ e.preventDefault(); nav("import"); }},"Import"),
-        " and upload your first Rabobank CSV export."));
-      return;
-    }
-
-    var yearTx = txInYear(filters.year);
-    var ytd = totals(yearTx);
-    var periodTx = filters.month == null ? yearTx
-      : yearTx.filter(function(t){ return Number(txDate(t).slice(5,7)) - 1 === filters.month; });
-    var period = totals(periodTx);
-    var periodLbl = filters.month == null ? String(filters.year) : MONTHS[filters.month] + " " + filters.year;
-
-    // KPI tiles
-    function tile(lbl, val, cls, sub){
-      return h("div",{class:"tile"},
-        h("div",{class:"lbl"}, lbl),
-        h("div",{class:"val " + (cls || "")}, val),
-        h("div",{class:"sub"}, sub));
-    }
-    var ytdSub = filters.month == null ? "selected: whole year" : String(filters.year) + " so far: ";
-    APP.append(h("div",{class:"tiles"},
-      tile("Income " + periodLbl, fmtEUR(period.income), "", filters.month == null ? "" : "year: " + fmtEUR(ytd.income)),
-      tile("Expenses " + periodLbl, fmtEUR(period.expense), "", filters.month == null ? "" : "year: " + fmtEUR(ytd.expense)),
-      tile("Profit " + periodLbl, fmtEUR(period.profit), period.profit >= 0 ? "amt-pos" : "amt-neg",
-        filters.month == null ? "" : "year: " + fmtEUR(ytd.profit)),
-      // profit + the period's investment costs, once any category is marked as investment
-      data.categories.some(function(c){ return c.is_investment; })
-        ? tile("Profit before investments " + periodLbl, fmtEUR(period.beforeInvestment),
-            period.beforeInvestment >= 0 ? "amt-pos" : "amt-neg",
-            "investments: " + fmtEUR(period.investment))
-        : null,
-      tile("Margin " + periodLbl, period.margin == null ? "—" : period.margin.toFixed(1) + "%",
-        period.margin != null && period.margin >= 0 ? "amt-pos" : (period.margin == null ? "" : "amt-neg"),
-        filters.month == null ? "" : "year: " + (ytd.margin == null ? "—" : ytd.margin.toFixed(1) + "%"))
-    ));
-
-    if (periodTx.some(vatOf))
-      APP.append(h("p",{class:"tiny muted vat-note"},
-        "From " + fmtDate(VAT_SINCE) + " every amount here is excl. btw. The btw itself is further down."));
-
-    // are we earning enough to cover the pool + everything else?
-    var beCard = breakEvenCard();
-    if (beCard) APP.append(beCard);
-
-    // the btw owed for this quarter, beside the income it came out of
-    var btw = btwCard();
-    if (btw) APP.append(btw);
-
-    // expense breakdown
-    var breakdown = categoryBreakdown(periodTx);
-    var bd = h("div",{class:"card"},
-      h("div",{class:"section-label"},"Expenses by category — " + periodLbl));
-    if (!breakdown.length){
-      bd.append(h("div",{class:"empty"},"No expenses in this period."));
-    } else {
-      bd.append(h("div",{class:"chart-box tall"}, h("canvas",{id:"chart-categories"})));
-      bd.append(h("div",{class:"scroll-x"}, expenseTable(periodTx)));
-    }
-    APP.append(bd);
-
-    // ---- Chart.js instances (canvases are now in the DOM) ----
-    var eur = function(c){ return c / 100; };
-    if (breakdown.length){
-      renderChart("chart-categories", {
-        type:"doughnut",
-        data: {
-          labels: breakdown.map(function(b){ return b.label; }),
-          datasets: [{
-            data: breakdown.map(function(b){ return eur(b.total); }),
-            backgroundColor: breakdown.map(function(b){
-              return b.categoryId === "other" ? VIZ.other : catColor(b.categoryId);
-            }),
-            borderColor:VIZ.surface, borderWidth:2
-          }]
-        },
-        options: {
-          responsive:true, maintainAspectRatio:false, cutout:"58%",
-          plugins:{
-            legend:{ position:"bottom", labels:{ color:VIZ.text, usePointStyle:true, boxWidth:8,
-              generateLabels: function(chart){
-                var d = chart.data;
-                return d.labels.map(function(lbl, i){
-                  return { text: lbl + "  " + fmtEUR(Math.round(d.datasets[0].data[i]*100)),
-                    fillStyle: d.datasets[0].backgroundColor[i], strokeStyle:"transparent",
-                    fontColor: VIZ.text, pointStyle:"circle", index:i };
-                });
-              } } },
-            tooltip:{ callbacks:{ label:function(c){
-              return " " + c.label + ": " + fmtEUR(Math.round(c.parsed*100));
-            } } }
-          }
-        }
-      });
-    }
+  // ----- period: one month or the whole year -----
+  function bounds(){
+    var min = Infinity;
+    data.transactions.forEach(function(t){ var ym = ymOf(t); if (ym < min) min = ym; });
+    var max = now.getFullYear() * 12 + 11;
+    return [Math.min(min, max), max];
   }
-
-  // ----- analytics -----
-  // Deliberately no date picker: this tab is the whole history in one run, so months
-  // can be read against each other across years without switching anything.
-  function renderAnalytics(){
-    var seen = {};
-    data.transactions.forEach(function(t){ if (inPL(t)) seen[txDate(t).slice(0,7)] = true; });
-    var months = Object.keys(seen).sort();
-    if (!months.length){
-      APP.append(h("div",{class:"card empty"},"Nothing to analyse yet."));
-      return;
-    }
-
-    var byMonth = {};
-    months.forEach(function(ym){ byMonth[ym] = { income:0, expense:0 }; });
-    data.transactions.forEach(function(t){
-      if (!inPL(t)) return;
-      var m = byMonth[txDate(t).slice(0,7)];
-      if (!m) return;
-      if (isCost(t)) m.expense += -netCents(t); else m.income += netCents(t);
-    });
-    function marginOf(income, profit){ return income > 0 ? (profit / income) * 100 : null; }
-    function moneyRow(label, income, expense, cls){
-      var profit = income - expense, mg = marginOf(income, profit);
-      return h("tr", cls ? {class:cls} : null,
-        h("td",null, label),
-        h("td",null, fmtEUR(income)),
-        h("td",null, fmtEUR(expense)),
-        h("td",{class: profit >= 0 ? "amt-pos" : "amt-neg"}, fmtEUR(profit)),
-        h("td",null, mg == null ? "—" : mg.toFixed(1) + "%"));
-    }
-
-    // income vs expenses + profit, one shared EUR axis, across every month on record
-    APP.append(h("div",{class:"card"},
-      h("div",{class:"section-label"},"Income vs expenses per month"),
-      h("div",{class:"chart-box tall"}, h("canvas",{id:"chart-monthly"}))));
-
-    var tIn = 0, tOut = 0;
-    months.forEach(function(ym){ tIn += byMonth[ym].income; tOut += byMonth[ym].expense; });
-    APP.append(h("div",{class:"card"},
-      h("div",{class:"section-label"},"Month by month"),
-      h("div",{class:"scroll-x"},
-        h("table",{class:"pl-table"},
-          h("thead",null,h("tr",null,
-            h("th",null,"Month"), h("th",null,"Income"), h("th",null,"Expenses"),
-            h("th",null,"Profit"), h("th",null,"Margin"))),
-          h("tbody",null,
-            months.map(function(ym){
-              var m = byMonth[ym];
-              return moneyRow(monthLabel(ym), m.income, m.expense);
-            }),
-            moneyRow("All time", tIn, tOut, "total"))))));
-
-    // ---- where the money goes: category x month, whole history ----
-    var rowsByCat = {};
-    data.transactions.forEach(function(t){
-      if (!inPL(t) || !isCost(t)) return;
-      var ym = txDate(t).slice(0,7);
-      var key = t.category_id == null ? "u" : String(t.category_id);
-      var r = rowsByCat[key] || (rowsByCat[key] = {
-        label: t.category_id == null ? "Uncategorized" : catName(t.category_id),
-        months: {}, total: 0 });
-      r.months[ym] = (r.months[ym] || 0) + (-netCents(t));
-      r.total += -netCents(t);
-    });
-    var catRows = Object.keys(rowsByCat).map(function(k){ return rowsByCat[k]; })
-      .sort(function(a,b){ return b.total - a.total; });
-    if (!catRows.length) return;
-    var expMonths = months.filter(function(ym){
-      return catRows.some(function(r){ return r.months[ym]; });
-    });
-    var grand = catRows.reduce(function(sum,r){ return sum + r.total; }, 0);
-    APP.append(h("div",{class:"card"},
-      h("div",{class:"section-label"},"Where the money goes — expenses per source"),
-      h("div",{class:"scroll-x"},
-        h("table",{class:"pl-table"},
-          h("thead",null,h("tr",null,
-            h("th",null,"Expense source"),
-            expMonths.map(function(ym){ return h("th",null, monthShort(ym)); }),
-            h("th",null,"Total"), h("th",null,"%"))),
-          h("tbody",null,
-            catRows.map(function(r){
-              return h("tr",null,
-                h("td",null, r.label),
-                expMonths.map(function(ym){
-                  return h("td",null, r.months[ym] ? fmtEUR(r.months[ym]) : "·"); }),
-                h("td",null, fmtEUR(r.total)),
-                h("td",null, grand ? (r.total / grand * 100).toFixed(1) + "%" : "—"));
-            }),
-            h("tr",{class:"total"},
-              h("td",null,"Total"),
-              expMonths.map(function(ym){
-                return h("td",null, fmtEUR(catRows.reduce(function(sum,r){
-                  return sum + (r.months[ym] || 0); }, 0)));
-              }),
-              h("td",null, fmtEUR(grand)),
-              h("td",null,"100%")))))));
-
-    drawMonthlyChart(months, byMonth);
-  }
-
-  function drawMonthlyChart(months, byMonth){
-    var eur = function(c){ return c / 100; };
-    renderChart("chart-monthly", {
-      data: {
-        labels: months.map(monthShort),
-        datasets: [
-          { type:"bar", label:"Income",
-            data: months.map(function(ym){ return eur(byMonth[ym].income); }),
-            backgroundColor: VIZ.income, borderRadius:4, borderSkipped:"start",
-            categoryPercentage:.72, barPercentage:.9 },
-          { type:"bar", label:"Expenses",
-            data: months.map(function(ym){ return eur(byMonth[ym].expense); }),
-            backgroundColor: VIZ.expense, borderRadius:4, borderSkipped:"start",
-            categoryPercentage:.72, barPercentage:.9 },
-          { type:"line", label:"Profit",
-            data: months.map(function(ym){ return eur(byMonth[ym].income - byMonth[ym].expense); }),
-            borderColor: VIZ.profit, backgroundColor: VIZ.profit,
-            borderWidth:2, pointRadius:3, pointHoverRadius:5, tension:.25 }
-        ]
-      },
-      options: {
-        responsive:true, maintainAspectRatio:false,
-        interaction:{ mode:"index", intersect:false },
-        plugins:{ legend:{ position:"bottom", labels:{ color:VIZ.text, usePointStyle:true, boxWidth:8 } },
-                  tooltip: tooltipEUR },
-        scales: baseScales(true)
-      }
-    });
-  }
-
-  // ----- transactions -----
-  function catSelect(current, opts){
-    var groups = [
-      { label:"Income",  test:function(c){ return !c.exclude_from_pl && c.kind==="income"; } },
-      { label:"Expense", test:function(c){ return !c.exclude_from_pl && c.kind==="expense" && !c.is_investment; } },
-      { label:"Investment", test:function(c){ return !c.exclude_from_pl && c.kind==="expense" && c.is_investment; } },
-      { label:"Transfers (not in profit)", test:function(c){ return c.exclude_from_pl; } }
-    ];
-    var sel = h("select", opts || null,
-      h("option",{value:""},"— uncategorized —"),
-      groups.map(function(g){
-        var cs = sortedCats().filter(g.test);
-        return cs.length ? h("optgroup",{label:g.label},
-          cs.map(function(c){ return h("option",{value:String(c.id)}, c.name); })) : null;
-      })
-    );
-    sel.value = current == null ? "" : String(current);
-    return sel;
-  }
-
-  function filteredTx(){
-    var y = String(filters.year), q = filters.search.trim().toLowerCase();
-    return data.transactions.filter(function(t){
-      if (txDate(t).slice(0,4) !== y) return false;
-      if (filters.month != null && Number(txDate(t).slice(5,7)) - 1 !== filters.month) return false;
-      if (filters.uncategorizedOnly && t.category_id != null) return false;
-      if (filters.categoryId !== ""){
-        if (filters.categoryId === "none"){ if (t.category_id != null) return false; }
-        else if (t.category_id !== Number(filters.categoryId)) return false;
-      }
-      if (q && (t.counterparty_name + " " + t.description).toLowerCase().indexOf(q) === -1) return false;
-      return true;
-    });
-  }
-
-  // ----- break-even card (dashboard) -----
-  // Deliberately scoped to months that have actually happened. Pool bills run 1-3 months
-  // late, so the plain Profit tile flatters recent months by simply missing them; this card
-  // fills those gaps from the contract estimate and says so. Months still in the future are
-  // a planning question, not a performance one — they live on the Pool tab.
-  function breakEvenCard(){
-    var all = breakEven(filters.year);
-    if (!all.length) return null;
-    var nowYm = todayISO().slice(0,7);
-    var done  = all.filter(function(r){ return r.ym <= nowYm; });
-    var ahead = all.filter(function(r){ return r.ym >  nowYm; });
-    var forecast = !done.length;            // a season year that hasn't started yet
-    var base = forecast ? all : done;
-
-    var scope, lbl;
+  function canStep(dir){
+    var b = bounds();
     if (filters.month == null){
-      scope = base;
-      lbl = String(filters.year) + (forecast ? " (forecast)" : (ahead.length ? " so far" : ""));
-    } else {
-      scope = all.filter(function(r){ return Number(r.ym.slice(5,7)) - 1 === filters.month; });
-      lbl = MONTHS[filters.month] + " " + filters.year +
-            (scope.length && scope[0].ym > nowYm ? " (forecast)" : "");
+      var y = filters.year + dir;
+      return y * 12 + 11 >= b[0] && y * 12 <= b[1];
     }
-    if (!scope.length) return null;
+    var ym = filters.year * 12 + filters.month + dir;
+    return ym >= b[0] && ym <= b[1];
+  }
+  function step(dir){
+    if (!canStep(dir)) return;
+    if (filters.month == null) filters.year += dir;
+    else {
+      var ym = filters.year * 12 + filters.month + dir;
+      filters.year = Math.floor(ym / 12); filters.month = ym % 12;
+    }
+    poolOpen = false;
+    render();
+  }
+  function setMonthMode(month){
+    if (month == null){
+      if (filters.month != null) lastMonth = filters.month;
+      filters.month = null;
+    } else filters.month = month;
+    poolOpen = false;
+    render();
+  }
+  function periodBar(){
+    var isYear = filters.month == null;
+    var lb = lastBankDate();
+    var open = lb && periodEnd() > lb;
+    return h("div",{class:"period"},
+      h("button",{class:"icon-btn","aria-label": isYear ? "Previous year" : "Previous month",
+        disabled: !canStep(-1), onclick:function(){ step(-1); }}, icon("left")),
+      h("div",{class:"period-label"},
+        isYear ? h("span",null, String(filters.year))
+               : [h("span",{class:"long"}, MONTHS_LONG[filters.month] + " " + filters.year),
+                  h("span",{class:"short"}, MONTHS[filters.month] + " " + filters.year)],
+        open ? h("span",{class:"pill", title:"Bank statements are in up to " + fmtDay(lb)}, "open") : null),
+      h("button",{class:"icon-btn","aria-label": isYear ? "Next year" : "Next month",
+        disabled: !canStep(1), onclick:function(){ step(1); }}, icon("right")),
+      h("span",{class:"spacer"}),
+      h("div",{class:"seg", role:"group", "aria-label":"Period"},
+        h("button",{"aria-pressed": String(!isYear), onclick:function(){
+          if (isYear) setMonthMode(lastMonth);
+        }}, "Month"),
+        h("button",{"aria-pressed": String(isYear), onclick:function(){ if (!isYear) setMonthMode(null); }}, "Year")));
+  }
 
-    function sum(f){ return scope.reduce(function(s,r){ return s + f(r); }, 0); }
-    var revenue  = sum(function(r){ return r.revenue; });
-    var costs    = sum(function(r){ return r.costs; });
-    var pool     = sum(function(r){ return r.pool; });
-    var other    = sum(function(r){ return r.other; });
-    var stillEst = sum(function(r){ return r.estimated ? r.poolEst : 0; });
-    var gap = revenue - costs, ok = gap >= 0;
-    var pct = costs ? revenue / costs * 100 : null;
-
-    var card = h("div",{class:"card"},
-      h("div",{class:"section-label"},"On target? — " + lbl),
-      h("div",{class:"be-head " + (ok ? "amt-pos" : "amt-neg")},
-        ok ? "On target — " + fmtEUR(gap) + " above break-even"
-           : "Short by " + fmtEUR(-gap)),
-      beBar(revenue, costs, true),
-      h("div",{class:"be-line sub"},
-        h("span",null,"revenue " + fmtEUR(revenue)),
-        h("span",null,"break-even " + fmtEUR(costs) +
-          (pct == null ? "" : " · " + pct.toFixed(0) + "%"))));
-
-    // one badge carries the only caveat that changes how you read the figure
-    if (stillEst)
-      card.append(h("div",{class:"be-meta"},
-        h("span",{class:"badge"}, fmtEUR(stillEst) + " pool estimated")));
-
-    var running = scope.filter(function(r){ return r.ym === nowYm; }).length;
-    var aheadCost = ahead.reduce(function(s,r){ return s + r.costs; }, 0);
-    card.append(noteToggle("How this is worked out", [
-      "Break-even " + fmtEUR(costs) + " = pool " + fmtEUR(pool) + " + " + fmtEUR(other) +
-        " of other costs booked.",
-      stillEst && fmtEUR(stillEst) + " of the pool figure is the contract estimate for lanes " +
-        "already swum whose invoice hasn't arrived. The profit tile doesn't count it yet, which " +
-        "is why this reads " + fmtEUR(stillEst) + " worse — this is the truer number.",
-      running && (monthLabel(nowYm) + " is still running, so it carries only the bills booked " +
-        "so far and its break-even line will still move up."),
-      (filters.month == null && ahead.length && !forecast) &&
-        ("Still ahead in " + filters.year + ": " + fmtEUR(aheadCost) + " of pool time across " +
-         ahead.length + " more month" + (ahead.length > 1 ? "s" : "") + " — see the Pool tab.")
-    ]));
-
+  // ----- hero: the view's one number -----
+  function heroCard(m){
+    var v = m.profit[pillar];
+    var stats = pillar === "core"   ? [["Income", m.income], ["Mandatory costs", m.core]]
+              : pillar === "extras" ? [["Income", m.income], ["Mandatory costs", m.core], ["Extra costs", m.extra]]
+              :                       [["Win and Swim", m.profit.core], [personalLabel(), m.salary]];
+    var card = h("section",{class:"card hero"},
+      h("div",{class:"kicker"}, PILLARS[pillar].title),
+      h("div",{class:"num " + (v >= 0 ? "pos" : "neg")}, fmtEUR(v)),
+      h("div",{class:"stats"}, stats.map(function(s){
+        return h("div",{class:"stat"}, h("div",{class:"l"}, s[0]), h("div",{class:"v"}, fmtEUR(s[1])));
+      })));
+    if (filters.month != null && filters.month > 0){
+      var ytd = money(data.transactions.filter(function(t){
+        var d = txDate(t);
+        return Number(d.slice(0,4)) === filters.year && Number(d.slice(5,7)) - 1 <= filters.month;
+      })).profit[pillar];
+      card.append(h("div",{class:"ytd"},
+        h("span",null,"Jan–" + MONTHS[filters.month] + " " + filters.year),
+        h("b",{class: ytd < 0 ? "neg" : ""}, fmtEUR(ytd))));
+    }
     return card;
   }
 
-  // ----- pool -----
-  function renderPool(){
-    var cfg  = getPoolCfg();
-    var plan = poolPlan(cfg);
-    var vat  = poolVat(cfg);
-    var actual = poolActualByMonth();
-    var thisYm = todayISO().slice(0,7);
-
-    // weekday columns follow the booked slots, Monday first
-    var dows = [];
-    (cfg.slots || []).forEach(function(s){
-      var d = Number(s.dow);
-      if (dows.indexOf(d) === -1) dows.push(d);
-    });
-    dows.sort(function(a,b){ return ((a+6)%7) - ((b+6)%7); });
-
-    // One figure per month: the contract price, until a pool row is booked to that month
-    // (the estimate itself, or Friendship's invoice once it's paid) — then that amount.
-    var rows = plan.months.map(function(m){
-      return { m:m, cents: actual[m.ym] > 0 ? actual[m.ym] : poolGross(m.netCents, cfg) };
-    });
-    // sum the month rows, so btw rounding can never leave the total a cent off its own rows
-    var seasonCents = rows.reduce(function(s,r){ return s + r.cents; }, 0);
-    var maxCents    = rows.reduce(function(s,r){ return Math.max(s, r.cents); }, 0) || 1;
-    var thisRow     = rows.filter(function(r){ return r.m.ym === thisYm; })[0];
-
-    function tile(lbl, val, cls, sub){
-      return h("div",{class:"tile"},
-        h("div",{class:"lbl"}, lbl),
-        h("div",{class:"val " + (cls || "")}, val),
-        h("div",{class:"sub"}, sub));
-    }
-    APP.append(h("div",{class:"tiles"},
-      tile("This month", thisRow ? fmtEUR(thisRow.cents) : "—", thisRow ? "accent" : "",
-        thisRow ? monthLabel(thisYm) + " · " + thisRow.m.sessions + " sessions · " + thisRow.m.hours + "h"
-                : "outside the season"),
-      tile("Season total", fmtEUR(seasonCents), "",
-        plan.totalHours + " pool hours · " + plan.totalSessions + " sessions")
-    ));
-
-    if (!plan.months.length){
-      APP.append(h("div",{class:"card empty"},
-        "No pool sessions fall inside the season dates. Check the season settings below."));
-      APP.append(renderPoolEditor(cfg));
-      return;
-    }
-
-    // ---- what we book every week ----
-    var weekNet = poolWeekNet(cfg);
-    var sched = h("table",{class:"pl-table pool-table"},
-      h("thead",null,h("tr",null,
-        h("th",null,"Day"), h("th",null,"Time"), h("th",{class:"col-detail"},"Lanes"),
-        h("th",{class:"col-detail"},"Hours"), h("th",null,"Per session"))),
-      h("tbody",null,
-        (cfg.slots || []).map(function(s){
-          return h("tr",null,
-            h("td",null, h("span",{class:"day-chip"}, DOW_NAMES[Number(s.dow)])),
-            h("td",null, s.time || "—"),
-            h("td",{class:"col-detail"}, String(s.lanes)),
-            h("td",{class:"col-detail"}, String(s.hours)),
-            h("td",null, fmtEUR(poolGross(slotNet(s, cfg), cfg))));
-        }),
-        h("tr",{class:"total"},
-          h("td",null,"Full week"),
-          h("td",null,""), h("td",{class:"col-detail"},""),
-          h("td",{class:"col-detail"}, String((cfg.slots||[]).reduce(function(s,x){ return s + (Number(x.hours)||0); }, 0))),
-          h("td",null, fmtEUR(poolGross(weekNet, cfg))))
-      ));
-    var refs = (cfg.slots || []).map(function(s){ return s.ref; }).filter(Boolean);
-    APP.append(h("div",{class:"card"},
-      h("div",{class:"section-label"},"Booked hours — " + cfg.pool + ", season " + cfg.season),
-      h("div",{class:"scroll-x"}, sched),
-      h("div",{class:"pool-note"},
-        "EUR " + (cfg.laneRateCents/100).toFixed(2).replace(".",",") + " per lane per hour" +
-        (vat ? ", plus " + vat + "% btw" : ", excl. btw (contract tariff)") +
-        " · " + fmtDate(cfg.start) + " – " + fmtDate(cfg.end) +
-        (refs.length ? " · reservations " + refs.map(function(r){ return "#" + r; }).join(", ") : "") + ".")));
-
-    // ---- month by month: the bar shows each month against the dearest one ----
-    var body = rows.map(function(r){
-      var m = r.m;
-      return h("tr",{class: m.ym === thisYm ? "now" : ""},
-        h("td",null, monthLabel(m.ym)),
-        dows.map(function(d){ return h("td",{class:"col-detail muted"}, m.perDow[d] ? String(m.perDow[d]) : "·"); }),
-        h("td",{class:"col-detail muted"}, String(m.hours)),
-        h("td",{class:"pool-bar","aria-hidden":"true"},
-          h("div",{class:"bar-track"},
-            h("div",{class:"bar-fill",style:{width: Math.max(2, Math.round(r.cents / maxCents * 100)) + "%"}}))),
-        h("td",{class:"pool-amt"}, fmtEUR(r.cents)));
-    });
-    var tbl = h("table",{class:"pl-table pool-table"},
-      h("thead",null,h("tr",null,
-        h("th",null,"Month"),
-        dows.map(function(d){ return h("th",{class:"col-detail"}, DOW_SHORT[d]); }),
-        h("th",{class:"col-detail"},"Hours"),
-        h("th",{class:"pool-bar"},""),
-        h("th",null,"Rent"))),
-      h("tbody",null, body,
-        h("tr",{class:"total"},
-          h("td",null,"Season"),
-          dows.map(function(d){
-            var n = plan.months.reduce(function(s,m){ return s + (m.perDow[d] || 0); }, 0);
-            return h("td",{class:"col-detail"}, String(n));
-          }),
-          h("td",{class:"col-detail"}, String(plan.totalHours)),
-          h("td",{class:"pool-bar"},""),
-          h("td",{class:"pool-amt"}, fmtEUR(seasonCents)))
-      ));
-    APP.append(h("div",{class:"card"},
-      h("div",{class:"section-label"},"What the pool costs each month — season " + cfg.season),
-      h("div",{class:"scroll-x"}, tbl),
-      noteToggle("How to read this", [
-        "Each month is the contract price for the sessions swum that month" +
-        (vat ? ", plus " + vat + "% btw." : ", excl. btw."),
-        "When Friendship's invoice for a month is paid, its exact amount replaces that figure."
-      ])));
-
-    // ---- days we don't pay for ----
-    if (plan.skipped.length){
-      var saved = plan.skipped.reduce(function(s,x){ return s + poolGross(x.savedCents, cfg); }, 0);
-      APP.append(h("div",{class:"card"},
-        h("div",{class:"section-label"},"Sessions that fall away — " + fmtEUR(saved) + " not charged"),
-        h("div",{class:"pool-skip"},
-          plan.skipped.map(function(x){
-            return h("span",{class:"badge" + (x.kind === "break" ? "" : " warn")},
-              DOW_SHORT[x.dow] + " " + fmtDate(x.date) + " · " + x.why);
-          })),
-        h("div",{class:"pool-note"},
-          "School holidays are swum through; only the Christmas break and the centre's closing " +
-          "days drop out.")));
-    }
-
-    APP.append(renderPoolEditor(cfg));
-  }
-
-  function renderPoolEditor(cfg){
-    var card = h("div",{class:"card stack"});
-    card.append(h("div",{class:"poolrow"},
-      h("div",{class:"section-label",style:{flex:"1",margin:"0"}},"Season settings"),
-      poolCustomised() ? h("span",{class:"badge warn"},"edited") : h("span",{class:"badge"},"from contract"),
-      h("button",{class:"small", onclick:function(){ poolEditing = !poolEditing; render(); }},
-        poolEditing ? "Close" : "Adjust")));
-    if (!poolEditing){
-      card.append(h("div",{class:"small muted"},
-        "Rates, hours, holidays and closing days come from Bijlage 2 of the Friendship " +
-        "user agreement. Open this when the schedule changes or a new season is signed."));
-      return card;
-    }
-
-    var fStart = h("input",{type:"date",value:cfg.start});
-    var fEnd   = h("input",{type:"date",value:cfg.end});
-    var fRate  = h("input",{type:"text",value:(cfg.laneRateCents/100).toFixed(2).replace(".",","),
-                            style:{width:"110px"}});
-    var fVat   = h("select",null,
-      h("option",{value:"9"},"+ 9% btw (what Friendship charges)"),
-      h("option",{value:"0"},"excl. btw (bare contract tariff)"),
-      h("option",{value:"21"},"+ 21% btw"));
-    fVat.value = String(poolVat(cfg));
-
-    card.append(h("div",{class:"poolrow"},
-      h("span",{class:"small muted",style:{width:"92px"}},"Season runs"), fStart, h("span",{class:"small muted"},"to"), fEnd));
-    card.append(h("div",{class:"poolrow"},
-      h("span",{class:"small muted",style:{width:"92px"}},"Per lane/hour"), fRate, fVat));
-
-    var slotRows = [];
-    var slotBox = h("div",null);
-    function slotLine(s){
-      var dsel = h("select",{class:"small"},
-        [1,2,3,4,5,6,0].map(function(d){ return h("option",{value:String(d)}, DOW_NAMES[d]); }));
-      dsel.value = String(s.dow);
-      var time  = h("input",{type:"text",class:"small",value:s.time || "",placeholder:"18:30–19:30",style:{width:"118px"}});
-      var lanes = h("input",{type:"number",class:"small",min:"0",step:"1",value:String(s.lanes),style:{width:"62px"}});
-      var hours = h("input",{type:"number",class:"small",min:"0",step:"0.5",value:String(s.hours),style:{width:"68px"}});
-      var rec = { dsel:dsel, time:time, lanes:lanes, hours:hours, ref:s.ref || "" };
-      slotRows.push(rec);
-      var line = h("div",{class:"editline"},
-        dsel, time,
-        h("span",{class:"tiny muted"},"lanes"), lanes,
-        h("span",{class:"tiny muted"},"hrs"), hours,
-        h("button",{class:"danger small icon-btn","aria-label":"Remove", onclick:function(){
-          var i = slotRows.indexOf(rec); if (i > -1) slotRows.splice(i,1);
-          line.remove();
-        }}, icon("close")));
-      return line;
-    }
-    (cfg.slots || []).forEach(function(s){ slotBox.append(slotLine(s)); });
-    card.append(h("div",{class:"section-label",style:{marginTop:"6px"}},"Weekly slots"));
-    card.append(slotBox);
-    card.append(h("div",{class:"row"},
-      h("button",{class:"small", onclick:function(){
-        slotBox.append(slotLine({ dow:1, time:"", hours:1, lanes:2 }));
-      }}, icon("plus"), h("span",null,"Add slot"))));
-
-    var fBreaks = h("textarea",{rows:"3",style:{width:"100%"},
-      placeholder:"2026-12-19..2027-01-03  Kerstvakantie"}, poolBreaksToText(cfg.breaks));
-    var fClosed = h("textarea",{rows:"6",style:{width:"100%"},
-      placeholder:"2026-12-25  1e kerstdag"}, poolClosedToText(cfg.closed));
-    card.append(h("div",{class:"section-label",style:{marginTop:"6px"}},"Weeks without swimming"));
-    card.append(h("div",{class:"tiny muted"},"One per line: from..to  label"));
-    card.append(fBreaks);
-    card.append(h("div",{class:"section-label",style:{marginTop:"6px"}},"Days the centre is closed"));
-    card.append(h("div",{class:"tiny muted"},"One per line: YYYY-MM-DD  label"));
-    card.append(fClosed);
-
-    card.append(h("div",{class:"poolrow"},
-      h("button",{class:"primary", onclick:function(){
-        var rate = parseUserAmount(fRate.value);
-        poolCfg = {
-          season: cfg.season, pool: cfg.pool,
-          start: fStart.value || cfg.start,
-          end:   fEnd.value   || cfg.end,
-          laneRateCents: rate == null ? cfg.laneRateCents : rate,
-          vatPct: Number(fVat.value) || 0,
-          slots: slotRows.map(function(r){
-            return { dow:Number(r.dsel.value), time:r.time.value.trim(),
-                     lanes:Number(r.lanes.value) || 0, hours:Number(r.hours.value) || 0, ref:r.ref };
-          }),
-          breaks: poolTextToBreaks(fBreaks.value),
-          closed: poolTextToClosed(fClosed.value),
-          swimHolidays: cfg.swimHolidays
-        };
-        savePoolCfg();
-        poolEditing = false;
-        render();
-      }},"Save"),
-      h("button",{class:"danger", onclick:function(){
-        if (!confirm("Put the schedule back to Bijlage 2 of the 2026/2027 agreement?")) return;
-        resetPoolCfg();
-        poolEditing = false;
-        render();
-      }},"Reset to contract")));
-    card.append(h("div",{class:"tiny muted"},
-      "Saved in this browser only — it doesn't touch the transaction database."));
-    return card;
-  }
-
-  function renderTransactions(){
-    // things that still need a human decision: no category yet, or a Friendship
-    // pool invoice with no month assigned
-    var review = data.transactions.filter(needsReview);
-    if (review.length){
-      var rv = h("div",{class:"card"},
-        h("h2",null,"Needs review (" + review.length + ")"),
-        h("p",{class:"muted small"},
-          "Set a category, and for Friendship pool invoices pick the month they cover (the \u201ccounts in\u201d box)."));
-      review.slice(0, 60).forEach(function(t){ rv.append(txRow(t)); });
-      if (review.length > 60) rv.append(h("div",{class:"tiny muted",style:{marginTop:"6px"}},
-        "\u2026and " + (review.length - 60) + " more \u2014 use the filters below."));
-      APP.append(rv);
-    }
-
-    var years = txYears();
-    if (years.indexOf(filters.year) === -1) filters.year = years[0];
-
-    var ysel = h("select",{class:"small"}, years.map(function(y){ return h("option",{value:String(y)}, String(y)); }));
-    ysel.value = String(filters.year);
-    ysel.addEventListener("change", function(){ filters.year = Number(ysel.value); txLimit = 100; render(); });
-
-    var msel = h("select",{class:"small"},
-      h("option",{value:""},"All months"),
-      MONTHS.map(function(m,i){ return h("option",{value:String(i)}, m); }));
-    msel.value = filters.month == null ? "" : String(filters.month);
-    msel.addEventListener("change", function(){ filters.month = msel.value === "" ? null : Number(msel.value); txLimit = 100; render(); });
-
-    var csel = h("select",{class:"small"},
-      h("option",{value:""},"All categories"),
-      h("option",{value:"none"},"Uncategorized"),
-      sortedCats().map(function(c){ return h("option",{value:String(c.id)}, c.name); }));
-    csel.value = filters.categoryId;
-    csel.addEventListener("change", function(){ filters.categoryId = csel.value; txLimit = 100; render(); });
-
-    var search = h("input",{type:"search",placeholder:"Search counterparty or description…",value:filters.search});
-    var uncat = h("input",{type:"checkbox"});
-    uncat.checked = filters.uncategorizedOnly;
-
-    var listBox = h("div",{class:"card",style:{padding:"6px 14px"}});
-    var countLbl = h("span",{class:"tiny muted"});
-
-    function fillList(){
-      clear(listBox);
-      var txs = filteredTx();
-      var t = totals(txs);
-      countLbl.textContent = txs.length + " transaction" + (txs.length===1?"":"s") +
-        " · in " + fmtEUR(t.income) + " · out " + fmtEUR(t.expense) +
-        (txs.some(vatOf) ? " (excl. btw)" : "");
-      if (!txs.length){
-        listBox.append(h("div",{class:"empty"},"No transactions match these filters."));
-        return;
-      }
-      txs.slice(0, txLimit).forEach(function(t){ listBox.append(txRow(t)); });
-      if (txs.length > txLimit){
-        listBox.append(h("div",{class:"center",style:{padding:"10px 0"}},
-          h("button",{onclick:function(){ txLimit += 200; fillList(); }},
-            "Show more (" + (txs.length - txLimit) + " left)")));
-      }
-    }
-
-    search.addEventListener("input", debounce(function(){
-      filters.search = search.value; txLimit = 100; fillList();
-    }, 200));
-    uncat.addEventListener("change", function(){
-      filters.uncategorizedOnly = uncat.checked; txLimit = 100; fillList();
-    });
-
-    APP.append(h("div",{class:"filters"}, ysel, msel, csel, search,
-      h("label",{class:"chk"}, uncat, "Uncategorized only")));
-    APP.append(h("div",{class:"row wrap",style:{margin:"0 2px 8px"}},
-      countLbl, h("span",{class:"spacer",style:{flex:"1"}}),
-      h("button",{class:"small", onclick:function(){ addingManual = !addingManual; render(); }},
-        addingManual ? "Close" : "+ Add manual")));
-
-    if (addingManual) APP.append(manualForm(null));
-
-    APP.append(listBox);
-    fillList();
-  }
-
-  function txRow(t){
-    if (editingTxId === t.id) return manualForm(t);
-    var sel = catSelect(t.category_id, {class:"small"});
-    sel.addEventListener("change", function(){
-      setTxCategory(t.id, sel.value === "" ? null : Number(sel.value));
-    });
-    // "counts in" month: invoices are often paid in a different month than they cover
-    var curShift = t.report_date ? monthDiff(t.booking_date, t.report_date) : 0;
-    var shifts = [1, 0, -1, -2, -3, -4, -5, -6];
-    if (shifts.indexOf(curShift) === -1) shifts.push(curShift);
-    var msel = h("select",{class:"small", title:"Month this transaction counts in (for invoices paid later)",
-      style: curShift !== 0 ? {borderColor:"var(--warn)"} : null},
-      shifts.map(function(s){
-        var d = shiftMonthISO(t.booking_date, s);
-        return h("option",{value:String(s)},
-          MONTHS[Number(d.slice(5,7))-1] + " '" + d.slice(2,4) + (s === 0 ? " (paid)" : ""));
-      }));
-    msel.value = String(curShift);
-    msel.addEventListener("change", function(){
-      var s = Number(msel.value);
-      setTxReportDate(t.id, s === 0 ? null : shiftMonthISO(t.booking_date, s));
-    });
-    // btw: only offered once the KOR is over (or when a row already carries its own code).
-    // "auto" follows the category; picking a code here is also how a hand-entered cost is
-    // marked as backed by a real invoice, which is what lets its btw be deducted.
-    var vsel = null, v = vatOf(t);
-    if (VAT_SINCE && inPL(t) && (txDate(t) >= VAT_SINCE || VAT_CODES[t.vat_code] || t.vat_cents != null)){
-      vsel = h("select",{class:"small", title:"btw on this row" +
-          (t.vat_cents != null ? " (fixed at " + fmtEUR(Math.abs(Number(t.vat_cents))) + ")" : "")},
-        h("option",{value:""}, "auto: " + VAT_CODES[catVatCode(t.category_id)].short),
-        Object.keys(VAT_CODES).map(function(k){ return h("option",{value:k}, VAT_CODES[k].short); }));
-      vsel.value = VAT_CODES[t.vat_code] ? t.vat_code : "";
-      vsel.addEventListener("change", function(){ setTxVatCode(t.id, vsel.value || null); });
-    }
-    return h("div",{class:"tx-row"},
-      h("span",{class:"tx-date"}, fmtDate(t.booking_date)),
-      h("div",{class:"tx-main"},
-        h("div",{class:"tx-name"}, t.counterparty_name || (t.source === "manual" ? "(manual entry)" : "(no name)"),
-          t.source === "manual" ? h("span",{class:"badge",style:{marginLeft:"6px"}},"manual") : null,
-          t.category_id == null ? h("span",{class:"badge warn",style:{marginLeft:"6px"}},"review") : null),
-        t.description ? h("div",{class:"tx-desc"}, t.description) : null,
-        v ? h("div",{class:"tx-desc"}, (v.box ? "btw shifted to us " : "incl. btw ") + fmtEUR(Math.abs(v.vat)) +
-          (vatWaiting(t) ? " · not deductible until the invoice is in" : "")) : null),
-      sel,
-      msel,
-      vsel,
-      h("span",{class:"tx-amt " + (t.amount_cents >= 0 ? "amt-pos" : "amt-neg")}, fmtEUR(t.amount_cents)),
-      t.source === "manual" ? h("button",{class:"ghost small icon-btn","aria-label":"Edit",title:"Edit",
-        onclick:function(){ editingTxId = t.id; addingManual = false; render(); }}, icon("edit")) : null,
-      t.source === "manual" ? h("button",{class:"danger small icon-btn","aria-label":"Delete",title:"Delete", onclick:function(){
-        if (confirm("Delete this manual entry?")) deleteTx(t.id);
-      }}, icon("close")) : null
-    );
-  }
-
-  // add (t == null) or edit (t = manual transaction) form
-  function manualForm(t){
-    var isEdit = !!t;
-    var date = h("input",{type:"date",class:"small",value: t ? t.booking_date : todayISO()});
-    var kind = h("select",{class:"small"}, h("option",{value:"income"},"Income"), h("option",{value:"expense"},"Expense"));
-    kind.value = t ? (t.amount_cents >= 0 ? "income" : "expense") : "expense";
-    var amt = h("input",{type:"text",class:"small",placeholder:"amount, e.g. 125,50",inputmode:"decimal",
-      value: t ? (Math.abs(t.amount_cents)/100).toFixed(2).replace(".",",") : "", style:{width:"120px"}});
-    var name = h("input",{type:"text",class:"small",placeholder:"who / what",value: t ? t.counterparty_name : "",style:{flex:"1",minWidth:"130px"}});
-    var desc = h("input",{type:"text",class:"small",placeholder:"description (optional)",value: t ? t.description : "",style:{flex:"1",minWidth:"130px"}});
-    var cat = catSelect(t ? t.category_id : null, {class:"small"});
-    var errBox = h("div");
-
-    function save(){
-      clear(errBox);
-      var cents = parseUserAmount(amt.value);
-      if (cents == null || cents === 0){ errBox.append(h("div",{class:"err"},"Enter a valid amount, e.g. 125,50")); return; }
-      if (!date.value){ errBox.append(h("div",{class:"err"},"Pick a date.")); return; }
-      var row = {
-        booking_date: date.value,
-        amount_cents: kind.value === "income" ? cents : -cents,
-        counterparty_name: name.value.trim(),
-        description: desc.value.trim(),
-        category_id: cat.value === "" ? null : Number(cat.value),
-        account_iban: "MANUAL", sequence_no: null, source: "manual", currency: "EUR"
-      };
-      addingManual = false; editingTxId = null;
-      mutate(function(){
-        return isEdit ? sb.from("transactions").update(row).eq("id", t.id)
-                      : sb.from("transactions").insert(row);
-      });
-    }
-    return h("div",{class:"card",style:{padding:"12px 14px"}},
-      h("div",{class:"section-label"}, isEdit ? "Edit manual entry" : "Add manual entry"),
-      h("div",{class:"row wrap"}, date, kind, amt, cat),
-      h("div",{class:"row wrap",style:{marginTop:"8px"}}, name, desc),
-      errBox,
-      h("div",{class:"row",style:{marginTop:"10px"}},
-        h("button",{class:"primary small", onclick:save}, isEdit ? "Save" : "Add"),
-        h("button",{class:"ghost small", onclick:function(){ addingManual = false; editingTxId = null; render(); }},"Cancel"))
-    );
-  }
-
-  // ----- btw return -----
-  // The numbers to type into the btw return (aangifte omzetbelasting) for one month or one
-  // quarter. Sales count in the month they're booked to (the Eversports revenue rows are
-  // already by invoice date). Btw on a cost can't be deducted before its invoice exists, so
-  // costs go by the day they were paid, never the month they cover; and a hand-entered cost
-  // (a pool estimate) waits until a btw code is set on the row itself, which is how a row is
-  // marked as backed by a real invoice.
-  var wholeEurFmt = new Intl.NumberFormat("nl-NL", { style:"currency", currency:"EUR",
-    minimumFractionDigits:0, maximumFractionDigits:0 });
-  function vatReturnDate(t){ return isCost(t) ? t.booking_date : txDate(t); }
-  function vatWaiting(t){
-    return isCost(t) && t.source === "manual" && !VAT_CODES[t.vat_code] && t.vat_cents == null;
-  }
-  function isoDay(d){
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-  function periodBounds(p){
-    var m0 = p.kind === "q" ? (p.n - 1) * 3 : p.n, len = p.kind === "q" ? 3 : 1;
-    return { from: isoDay(new Date(p.year, m0, 1)), to: isoDay(new Date(p.year, m0 + len, 0)),
-             due: isoDay(new Date(p.year, m0 + len + 1, 0)),
-             label: p.kind === "q" ? "Q" + p.n + " " + p.year : MONTHS[p.n] + " " + p.year };
-  }
-  function vatReturn(from, to){
-    function box(){ return { base:0, vat:0, rows:[] }; }
-    var r = { "1a":box(), "1b":box(), "4a":box(), "4b":box(), "5b":box(), waiting:[] };
-    data.transactions.forEach(function(t){
-      var v = vatOf(t);
-      if (!v) return;
-      var d = vatReturnDate(t);
-      if (d < from || d > to) return;
-      if (vatWaiting(t)){ r.waiting.push({ t:t, v:v }); return; }
-      if (v.box){
-        if (!isCost(t)) return;                 // shifted btw only ever comes with a purchase
-        var b = r[v.box];
-        b.base += -v.base; b.vat += -v.vat; b.rows.push({ t:t, v:v });
-        r["5b"].vat += -v.vat; r["5b"].rows.push({ t:t, v:v });
-      } else if (isCost(t)){
-        r["5b"].vat += -v.vat; r["5b"].rows.push({ t:t, v:v });
-      } else {
-        var s = v.rate === 21 ? r["1a"] : r["1b"];
-        s.base += v.base; s.vat += v.vat; s.rows.push({ t:t, v:v });
-      }
-    });
-    return r;
-  }
-  // The form takes whole euros and lets you round in your own favour: what you owe down,
-  // what you deduct up.
-  function eurDown(c){ return Math.floor(c / 100); }
-  function eurUp(c){ return Math.ceil(c / 100); }
-
-  function btwReturn(p){
-    var r = vatReturn(p.from, p.to), owed = ["1a","1b","4a","4b"];
-    var form5a = owed.reduce(function(s,k){ return s + eurDown(r[k].vat); }, 0);
-    var form5b = eurUp(r["5b"].vat);
-    return { r:r, form5a:form5a, form5b:form5b, form5c:form5a - form5b,
-      exact: owed.reduce(function(s,k){ return s + r[k].vat; }, 0) - r["5b"].vat };
-  }
-  function btwPay(c){ return c >= 0 ? "to pay " + wholeEurFmt.format(c) : "to get back " + wholeEurFmt.format(-c); }
-
-  // Btw lives on the Dashboard rather than a tab of its own. It's filed per quarter, so a
-  // picked month shows its quarter's return; the whole-year view lists the year's quarters.
-  function btwCard(){
+  // ----- btw: the quarter's return, growing as each month is booked -----
+  function btwBox(){
     if (!VAT_SINCE) return null;
     var today = isoDay(new Date());
-    var ps = (filters.month == null ? [1,2,3,4] : [Math.floor(filters.month / 3) + 1])
-      .map(function(n){ return periodBounds({ year:filters.year, kind:"q", n:n }); })
-      .filter(function(p){ return p.to >= VAT_SINCE && p.from <= today; });
-    if (!ps.length) return null;
-    function status(p){ return p.to >= today ? "so far, quarter still running" : "file and pay by " + fmtDate(p.due); }
-
-    if (ps.length > 1){
-      return h("div",{class:"card"},
-        h("div",{class:"section-label"},"Btw — " + filters.year),
-        ps.map(function(p){
-          var f = btwReturn(p);
-          return h("div",{class:"be-line"},
-            h("span",{class:"g"}, p.label + ": " + btwPay(f.form5c)),
-            h("span",{class:"tiny muted"}, status(p)));
+    var n = filters.month != null ? Math.floor(filters.month / 3) + 1
+          : (filters.year === now.getFullYear() ? Math.floor(now.getMonth() / 3) + 1 : 4);
+    var p = quarterBounds(filters.year, n);
+    if (p.to < VAT_SINCE || p.from > today) return null;
+    var f = btwReturn(p), pay = f.form5c >= 0, running = p.to >= today;
+    var card = h("section",{class:"card btw"});
+    card.append(h("button",{class:"btw-head","aria-expanded": String(btwOpen),
+        onclick:function(){ btwOpen = !btwOpen; render(); }},
+      h("span",{class:"btw-l"},
+        h("span",{class:"btw-t"}, "Btw " + p.label + (running ? " so far" : "")),
+        h("span",{class:"btw-s"}, (pay ? "To pay by " : "To get back · file by ") + fmtDay(p.due))),
+      f.r.waiting ? h("span",{class:"pill warn", title:"Btw on costs whose invoice isn't booked yet"},
+        wholeEurFmt.format(eurUp(f.r.waiting)) + " pending") : null,
+      h("span",{class:"btw-v" + (pay ? "" : " pos")}, wholeEurFmt.format(Math.abs(f.form5c))),
+      icon("down","chev" + (btwOpen ? " up" : ""))));
+    if (btwOpen) card.append(h("div",{class:"btw-body"}, btwTable(f)));
+    return card;
+  }
+  function btwTable(f){
+    var r = f.r;
+    var rows = [["1a","Sales at 21%",r["1a"]], ["1b","Sales at 9%",r["1b"]],
+                ["4a","Services from outside the EU",r["4a"]], ["4b","Services from EU countries",r["4b"]]]
+      .filter(function(x){ return x[2].base || x[2].vat; });
+    return h("table",{class:"btw-table"},
+      h("thead",null, h("tr",null, h("th",null,"Box"), h("th",null,""), h("th",null,"Omzet"), h("th",null,"Btw"))),
+      h("tbody",null,
+        rows.map(function(x){
+          return h("tr",null, h("td",{class:"code"}, x[0]), h("td",null, x[1]),
+            h("td",null, wholeEurFmt.format(eurDown(x[2].base))), h("td",null, wholeEurFmt.format(eurDown(x[2].vat))));
         }),
-        h("p",{class:"tiny muted be-meta"},"Pick a month to see its quarter's boxes."));
-    }
-
-    var p = ps[0], f = btwReturn(p), r = f.r, owed = ["1a","1b","4a","4b"];
-    var LABELS = {
-      "1a":"Sales at 21%", "1b":"Sales at 9%",
-      "4a":"Services from outside the EU, btw shifted to you",
-      "4b":"Services from EU countries, btw shifted to you",
-      "5b":"Btw you paid on costs (voorbelasting)" };
-    function line(code, label, base, vat, cls){
-      return h("tr", cls ? {class:cls} : null,
-        h("td",{class:"btw-code"}, code),
-        h("td",{class:"btw-what"}, label),
-        h("td",null, base == null ? "" : wholeEurFmt.format(base)),
-        h("td",null, wholeEurFmt.format(vat)));
-    }
-    var boxes = h("details",{class:"note-toggle"}, h("summary",null,"Boxes for the return"),
-      h("div",{class:"scroll-x"},
-        h("table",{class:"pl-table btw-table"},
-          h("thead",null,h("tr",null,
-            h("th",null,"Box"), h("th",null,""), h("th",null,"Omzet"), h("th",null,"Btw"))),
-          h("tbody",null,
-            owed.map(function(k){ return line(k, LABELS[k], eurDown(r[k].base), eurDown(r[k].vat)); }),
-            line("5a","Btw you owe (the form adds this up)", null, f.form5a, "sub"),
-            line("5b", LABELS["5b"], null, f.form5b),
-            line("5c", f.form5c >= 0 ? "To pay" : "To get back", null, f.form5c, "total")))));
-    var wsum = r.waiting.reduce(function(s,x){ return s + -x.v.vat; }, 0);
-    return h("div",{class:"card"},
-      h("div",{class:"section-label"},"Btw — " + p.label),
-      h("div",{class:"be-head" + (f.form5c < 0 ? " amt-pos" : "")},
-        btwPay(f.form5c).charAt(0).toUpperCase() + btwPay(f.form5c).slice(1)),
-      h("div",{class:"be-line sub"},
-        h("span",null, p.to >= today ? "So far — the quarter is still running" : "In whole euros, as you type them"),
-        h("span",null,"File and pay by " + fmtDate(p.due))),
-      r.waiting.length ? h("p",{class:"tiny muted be-meta"},
-        fmtEUR(wsum) + " btw on hand-entered costs (like the pool estimate) isn't counted yet: it counts " +
-        "once the real invoice is booked, in the quarter it's paid.") : null,
-      boxes,
-      noteToggle("How this is worked out", [
-        "Btw counts from " + fmtDate(VAT_SINCE) + ", the day 2026 turnover passed €20.000. Earlier sales were " +
-          "KOR sales without btw, and costs that belong to that time carry no deductible btw either.",
-        "Sales count in the month they're booked to; Eversports revenue is booked by invoice date.",
-        "Btw on a cost counts in the quarter you paid it. The rules don't allow it before the invoice " +
-          "exists, and paying is never earlier than the invoice.",
-        "What you owe is rounded down and what you deduct rounded up, which the form allows. Exact: " +
-          (f.exact >= 0 ? "to pay " : "to get back ") + fmtEUR(Math.abs(f.exact)) + "."
-      ]));
+        h("tr",null, h("td",{class:"code"},"5b"), h("td",null,"Btw on costs"), h("td",null,""),
+          h("td",null, wholeEurFmt.format(f.form5b))),
+        h("tr",{class:"total"}, h("td",{class:"code"},"5c"), h("td",null, f.form5c >= 0 ? "To pay" : "To get back"),
+          h("td",null,""), h("td",null, wholeEurFmt.format(f.form5c)))));
   }
 
-  // ----- settings -----
-  function renderSettings(){
-    // --- categories ---
-    var cc = h("div",{class:"card"});
-    cc.append(h("div",{class:"row wrap"},
-      h("h2",{style:{flex:"1",margin:"0"}},"Categories"),
-      null));
-    var groups = [
-      { label:"Income",  test:function(c){ return !c.exclude_from_pl && c.kind==="income"; } },
-      { label:"Expenses", test:function(c){ return !c.exclude_from_pl && c.kind==="expense" && !c.is_investment; } },
-      { label:"Investments", optional:true,
-        test:function(c){ return !c.exclude_from_pl && c.kind==="expense" && c.is_investment; } },
-      { label:"Transfers (not counted in profit)", optional:true, test:function(c){ return c.exclude_from_pl; } }
+  // ----- breakdown -----
+  function breakdownCard(m){
+    var card = h("section",{class:"card"}, h("h2",{class:"card-title"},"Breakdown"));
+    if (pillar === "all"){
+      card.append(h("div",{class:"group g-salary"},
+        lineRow({ label:"Win and Swim profit", cents:m.profit.core }, 0, function(){ setPillar("core"); }),
+        linesOf(m,"salary").map(function(l){ return lineRow(l, 0); }),
+        m.salary ? null : lineRow({ label:personalLabel(), cents:0 }, 0)));
+    } else {
+      card.append(group("Income", "income", linesOf(m,"income"), m.income));
+      card.append(group("Mandatory costs", "core", withPoolLine(linesOf(m,"core")), m.core));
+      if (pillar === "extras") card.append(group("Extra costs", "extra", linesOf(m,"extra"), m.extra));
+    }
+    var v = m.profit[pillar];
+    card.append(h("div",{class:"result"},
+      h("span",null, pillar === "all" ? "Total" : "Profit"),
+      h("span",{class: v >= 0 ? "pos" : "neg"}, fmtEUR(v))));
+    // what this view leaves out is one tap away
+    if (pillar !== "extras" && m.extra)
+      card.append(h("button",{class:"aside", onclick:function(){ setPillar("extras"); }},
+        h("span",{class:"t"},"Extras not counted here"),
+        h("span",{class:"amt"}, fmtEUR(m.extra)), icon("right","chev")));
+    return card;
+  }
+  // The pool line is always there in the season, booked or not, so its contract is one tap away.
+  function withPoolLine(lines){
+    var ids = poolCategoryIds();
+    if (!ids.length || lines.some(function(l){ return ids.indexOf(l.id) > -1; })) return lines;
+    var plan = poolPlan();
+    if (!plan.months.some(function(pm){ return inPeriodYm(pm.ym); })) return lines;
+    return lines.concat([{ group:"core", id:ids[0], label:catName(ids[0]), cents:0, unbooked:true }]);
+  }
+  function group(title, kind, lines, total){
+    var max = lines.reduce(function(s,l){ return Math.max(s, l.cents); }, 0) || 1;
+    var ids = poolCategoryIds();
+    var g = h("div",{class:"group g-" + kind},
+      h("div",{class:"group-head"}, h("span",null,title), h("span",{class:"amt"}, fmtEUR(total))));
+    if (!lines.length) g.append(h("div",{class:"line"}, h("span",{class:"name muted"},"Nothing booked"), h("span")));
+    lines.forEach(function(l){
+      if (kind === "core" && ids.indexOf(l.id) > -1){
+        g.append(lineRow(l, max, function(){ poolOpen = !poolOpen; render(); }, poolOpen));
+        if (poolOpen) g.append(poolPanel());
+      } else g.append(lineRow(l, max));
+    });
+    return g;
+  }
+  // A line: name and amount, a bar for its share, and a chevron when it opens something.
+  function lineRow(l, max, onTap, expanded){
+    var kids = [
+      h("span",{class:"name"}, h("span",null, l.label),
+        onTap ? icon(expanded == null ? "right" : "down", "chev" + (expanded ? " up" : "")) : null),
+      h("span",{class:"amt" + (l.unbooked ? " muted" : l.cents < 0 && l.group !== "income" ? " pos" : "")},
+        l.unbooked ? "not booked" : fmtEUR(l.cents)),
+      max ? h("span",{class:"bar","aria-hidden":"true"},
+        h("i",{style:{ width: (Math.max(0, l.cents) / max * 100).toFixed(1) + "%" }})) : null
     ];
-    groups.forEach(function(g){
-      var cs = sortedCats().filter(g.test);
-      if (!cs.length && g.optional) return;
-      cc.append(h("div",{class:"section-label",style:{marginTop:"12px"}}, g.label));
-      cs.forEach(function(c){
-        var inp = h("input",{type:"text",value:c.name});
-        inp.addEventListener("change", function(){
-          var v = inp.value.trim();
-          if (v && v !== c.name) mutate(function(){ return sb.from("categories").update({ name:v }).eq("id", c.id); });
-        });
-        // default btw for the category; a single row can still override it in Transactions
-        var vs = null;
-        if (!c.exclude_from_pl){
-          vs = h("select",{class:"small", title:"btw on this category's rows, unless a row says otherwise"},
-            Object.keys(VAT_CODES).map(function(k){ return h("option",{value:k}, VAT_CODES[k].short); }));
-          vs.value = catVatCode(c.id);
-          vs.addEventListener("change", function(){
-            mutate(function(){ return sb.from("categories").update({ vat_code: vs.value }).eq("id", c.id); });
-          });
-        }
-        // a cost category can be marked as investment: costs chosen, not running costs
-        var inv = null;
-        if (!c.exclude_from_pl && c.kind === "expense"){
-          var cb = h("input",{type:"checkbox"});
-          cb.checked = !!c.is_investment;
-          cb.addEventListener("change", function(){
-            mutate(function(){ return sb.from("categories").update({ is_investment: cb.checked }).eq("id", c.id); });
-          });
-          inv = h("label",{class:"small muted row", title:"Count this category's costs as investments, not running costs",
-            style:{gap:"6px",alignItems:"center",cursor:"pointer"}}, cb, "investment");
-        }
-        cc.append(h("div",{class:"editline"},
-          h("span",{style:{display:"inline-block",width:"10px",height:"10px",borderRadius:"999px",background:catColor(c.id),flexShrink:"0"}}),
-          inp, vs, inv,
-          h("button",{class:"danger small icon-btn","aria-label":"Remove", onclick:function(){
-            if (!confirm("Delete category \"" + c.name + "\"?\nIts transactions become uncategorized (they are not deleted). Rules pointing to it are removed.")) return;
-            mutate(function(){ return sb.from("categories").delete().eq("id", c.id); });
-          }}, icon("close"))));
-      });
-    });
-    var newName = h("input",{type:"text",class:"small",placeholder:"new category name",style:{flex:"1",minWidth:"140px"}});
-    var newKind = h("select",{class:"small"},
-      h("option",{value:"expense"},"Expense"),
-      h("option",{value:"income"},"Income"),
-      h("option",{value:"investment"},"Investment (chosen, not a running cost)"),
-      h("option",{value:"transfer"},"Transfer (not in profit)"));
-    cc.append(h("div",{class:"row wrap",style:{marginTop:"10px"}},
-      newName, newKind,
-      h("button",{class:"small primary", onclick:function(){
-        var v = newName.value.trim(); if (!v) { newName.focus(); return; }
-        var max = data.categories.reduce(function(m,c){ return Math.max(m, c.sort_order); }, 0);
-        var isTransfer = newKind.value === "transfer", isInvestment = newKind.value === "investment";
-        var row = { name:v, kind: newKind.value === "income" ? "income" : "expense",
-                    exclude_from_pl: isTransfer, sort_order:max+1 };
-        if (isInvestment) row.is_investment = true;
-        mutate(function(){ return sb.from("categories").insert(row); });
-      }},"+ Add")));
-    cc.append(h("div",{class:"tiny muted",style:{marginTop:"6px"}},
-      "“Transfer” categories (owner money, loans, card-processor payouts) show in your transactions but are left out of income, expenses and profit."));
-    cc.append(h("div",{class:"tiny muted",style:{marginTop:"6px"}},
-      "“Investment” categories are costs you chose to make (equipment, a campaign, a course), not running costs. " +
-      "They still count in Expenses and Profit; the Dashboard also shows the profit before them."));
-    cc.append(h("div",{class:"tiny muted",style:{marginTop:"6px"}},
-      "The btw box next to each category is its default. Set a category to btw only when every bill in it really carries that btw; " +
-      "anything else stays “no btw” and gets its code row by row once the invoice is seen."));
-    APP.append(cc);
+    return onTap
+      ? h("button",{class:"line", onclick:onTap, "aria-expanded": expanded == null ? null : String(!!expanded)}, kids)
+      : h("div",{class:"line"}, kids);
+  }
 
-    // --- rules ---
-    var rc = h("div",{class:"card"});
-    rc.append(h("div",{class:"row wrap"},
-      h("h2",{style:{flex:"1",margin:"0"}},"Auto-categorization rules"),
-      h("button",{class:"small", onclick:applyRulesToUncategorized},"Apply rules to all uncategorized")));
-    rc.append(h("p",{class:"muted small"},"On import, the first matching rule (lowest priority number first) sets the category. Keywords are case-insensitive."));
-    sortedRules().forEach(function(r){
-      var kw = h("input",{type:"text",value:r.keyword,style:{flex:"1",minWidth:"110px"}});
-      kw.addEventListener("change", function(){
-        var v = kw.value.trim();
-        if (v && v !== r.keyword) mutate(function(){ return sb.from("rules").update({ keyword:v }).eq("id", r.id); });
-      });
-      var fld = h("select",{class:"small"},
-        h("option",{value:"any"},"name + description"),
-        h("option",{value:"counterparty"},"counterparty name"),
-        h("option",{value:"description"},"description"));
-      fld.value = r.match_field;
-      fld.addEventListener("change", function(){ mutate(function(){ return sb.from("rules").update({ match_field: fld.value }).eq("id", r.id); }); });
-      var cat = catSelect(r.category_id, {class:"small"});
-      cat.addEventListener("change", function(){
-        if (cat.value === "") { cat.value = String(r.category_id); return; }
-        mutate(function(){ return sb.from("rules").update({ category_id: Number(cat.value) }).eq("id", r.id); });
-      });
-      var pri = h("input",{type:"number",class:"small",value:String(r.priority),style:{width:"70px"},title:"priority (lower runs first)"});
-      pri.addEventListener("change", function(){ mutate(function(){ return sb.from("rules").update({ priority: Number(pri.value) || 0 }).eq("id", r.id); }); });
-      var shiftSel = h("select",{class:"small",title:"Which month the cost counts in (for invoices paid after the month they cover)"},
-        h("option",{value:"0"},"same month"),
-        h("option",{value:"-1"},"month before"));
-      shiftSel.value = String(r.shift_months || 0);
-      shiftSel.addEventListener("change", function(){
-        mutate(function(){ return sb.from("rules").update({ shift_months: Number(shiftSel.value) }).eq("id", r.id); });
-      });
-      rc.append(h("div",{class:"editline"},
-        kw, fld, h("span",{class:"tiny muted"},"→"), cat, shiftSel, pri,
-        h("button",{class:"danger small icon-btn","aria-label":"Remove", onclick:function(){
-          if (confirm("Delete this rule?")) mutate(function(){ return sb.from("rules").delete().eq("id", r.id); });
-        }}, icon("close"))));
+  function poolPanel(){
+    var plan = poolPlan(), booked = poolBooked();
+    var inP = plan.months.filter(function(pm){ return inPeriodYm(pm.ym); });
+    var sessions = 0, hours = 0, contract = 0, got = 0, kind = null;
+    inP.forEach(function(pm){ sessions += pm.sessions; hours += pm.hours; contract += poolGross(pm.netCents); });
+    // what's booked counts even outside this contract's season (last season's invoices)
+    Object.keys(booked).forEach(function(ym){
+      if (!inPeriodYm(ym)) return;
+      var b = booked[ym];
+      got += b.gross;
+      if (kind == null || POOL_RANK[b.kind] < POOL_RANK[kind]) kind = b.kind;   // the least certain month speaks
     });
-    var nkw = h("input",{type:"text",class:"small",placeholder:"keyword, e.g. optisport",style:{flex:"1",minWidth:"140px"}});
-    var ncat = catSelect(null, {class:"small"});
-    rc.append(h("div",{class:"row wrap",style:{marginTop:"10px"}},
-      nkw, ncat,
-      h("button",{class:"small primary", onclick:function(){
-        var v = nkw.value.trim();
-        if (!v){ nkw.focus(); return; }
-        if (ncat.value === ""){ alert("Pick a category for the rule."); return; }
-        mutate(function(){ return sb.from("rules").insert({ keyword:v, match_field:"any", category_id:Number(ncat.value), priority:100 }); });
-      }},"+ Add rule")));
-    APP.append(rc);
+    function kv(l, v, pill){
+      return h("div",null, h("div",{class:"l"}, l), h("div",{class:"v"}, v, pill ? h("span",{class:"pill"}, pill) : null));
+    }
+    var p = h("div",{class:"pool-panel"});
+    if (inP.length || got) p.append(h("div",{class:"kv"},
+      inP.length ? kv("Sessions", sessions + " (" + String(hours).replace(".", ",") + " h)") : null,
+      inP.length ? kv("Contract incl. btw", fmtEUR(contract)) : null,
+      kv("Booked incl. btw", got ? fmtEUR(got) : "—", got ? POOL_WORD[kind] : null)));
+    var total = 0;
+    p.append(h("table",{class:"mini"},
+      h("thead",null, h("tr",null, h("th",null,"Season 2026/27"), h("th",null,"Contract"), h("th",null,"Booked"))),
+      h("tbody",null,
+        plan.months.map(function(pm){
+          var c = poolGross(pm.netCents), b = booked[pm.ym];
+          total += c;
+          return h("tr",{class: inPeriodYm(pm.ym) ? "sel" : ""},
+            h("td",null, MONTHS[Number(pm.ym.slice(5,7)) - 1] + " " + pm.ym.slice(2,4)),
+            h("td",null, fmtEUR(c)),
+            h("td",{title: b ? POOL_WORD[b.kind] : ""}, b ? fmtEUR(b.gross) : "—"));
+        }),
+        h("tr",{class:"total"}, h("td",null,"Season"), h("td",null, fmtEUR(total)), h("td",null,"")))));
+    return p;
+  }
+
+  // ----- months of the year: bars to pick a month, the numbers behind a toggle -----
+  function monthsCard(){
+    var y = filters.year, buckets = [];
+    for (var i = 0; i < 12; i++) buckets.push([]);
+    data.transactions.forEach(function(t){
+      var d = txDate(t);
+      if (Number(d.slice(0,4)) === y) buckets[Number(d.slice(5,7)) - 1].push(t);
+    });
+    var rows = buckets.map(function(b, i){
+      var m = money(b);
+      return { i:i, m:m, v:m.profit[pillar], has: m.any || (pillar === "all" && m.anyPersonal) };
+    });
+    var vals = rows.filter(function(r){ return r.has; }).map(function(r){ return r.v; });
+    var maxPos = Math.max.apply(null, [0].concat(vals));
+    var maxNeg = Math.max.apply(null, [0].concat(vals.map(function(v){ return -v; })));
+    var span = (maxPos + maxNeg) || 1, zero = maxPos / span * 100;
+
+    var plot = h("div",{class:"tplot"}, h("div",{class:"zero", style:{ top: zero.toFixed(2) + "%" }}));
+    rows.forEach(function(r){
+      var sel = filters.month === r.i;
+      var hgt = Math.abs(r.v) / span * 100;
+      plot.append(h("button",{class:"tcol","aria-pressed": String(sel),
+          "aria-label": MONTHS_LONG[r.i] + " " + y + ": " + (r.has ? fmtEUR(r.v) : "nothing booked"),
+          title: r.has ? MONTHS[r.i] + " " + fmtEUR(r.v) : null,
+          onclick:function(){ setMonthMode(r.i); }},
+        r.has && r.v !== 0 ? h("span",{class:"b" + (r.v < 0 ? " neg" : ""), style:{
+          top: (r.v >= 0 ? zero - hgt : zero).toFixed(2) + "%",
+          height: Math.max(hgt, 1).toFixed(2) + "%" }}) : null));
+    });
+    var labels = h("div",{class:"tlabels","aria-hidden":"true"},
+      rows.map(function(r){ return h("span",{class: filters.month === r.i ? "sel" : ""}, MONTHS[r.i].charAt(0)); }));
+
+    var cols = pillar === "all"  ? ["W&S","Salary","Total"]
+             : pillar === "core" ? ["Income","Mandatory","Profit"]
+             :                     ["Income","Costs","Profit"];
+    function vals3(m){
+      return pillar === "all"  ? [m.profit.core, m.salary, m.profit.all]
+           : pillar === "core" ? [m.income, m.core, m.profit.core]
+           :                     [m.income, m.core + m.extra, m.profit.extras];
+    }
+    var shown = rows.filter(function(r){ return r.has; }), tot = [0,0,0];
+    var table = h("table",{class:"mini"},
+      h("thead",null, h("tr",null, h("th",null, String(y)), cols.map(function(c){ return h("th",null,c); }))),
+      h("tbody",null,
+        shown.map(function(r){
+          var v = vals3(r.m);
+          v.forEach(function(x, k){ tot[k] += x; });
+          return h("tr",{class: filters.month === r.i ? "sel" : ""},
+            h("td",null, MONTHS[r.i]),
+            h("td",null, fmtEUR(v[0])), h("td",null, fmtEUR(v[1])),
+            h("td",{class: filters.month === r.i ? "" : (v[2] < 0 ? "neg" : "")}, fmtEUR(v[2])));
+        }),
+        h("tr",{class:"total"}, h("td",null,"Total"),
+          tot.map(function(x, k){ return h("td",{class: k === 2 && x < 0 ? "neg" : ""}, fmtEUR(x)); }))));
+
+    return h("section",{class:"card"},
+      h("h2",{class:"card-title"}, (pillar === "all" ? "Total" : "Profit") + " per month · " + y),
+      plot, labels,
+      shown.length ? h("details",{class:"more"}, h("summary",null,"All months", icon("down","chev")), table) : null);
+  }
+
+  // ----- cost groups: which costs are mandatory -----
+  function renderSettings(){
+    var cats = data.categories.filter(function(c){
+      return c.kind === "expense" && !c.exclude_from_pl && !c.is_personal;
+    }).sort(function(a,b){ return (b.is_core - a.is_core) || (a.sort_order - b.sort_order) || (a.id - b.id); });
+    var card = h("section",{class:"card"},
+      h("div",{class:"settings-head"},
+        h("button",{class:"icon-btn","aria-label":"Back", onclick:function(){ showSettings = false; render(); }}, icon("left")),
+        h("h2",{class:"card-title"},"Cost groups")));
+    cats.forEach(function(c){
+      function set(v){
+        if (!!c.is_core === v) return;
+        mutate(function(){ return sb.from("categories").update({ is_core: v }).eq("id", c.id); });
+      }
+      card.append(h("div",{class:"cat-row"},
+        h("span",null, c.name),
+        h("div",{class:"seg", role:"group", "aria-label": c.name},
+          h("button",{"aria-pressed": String(!!c.is_core), onclick:function(){ set(true); }},"Mandatory"),
+          h("button",{"aria-pressed": String(!c.is_core), onclick:function(){ set(false); }},"Extra"))));
+    });
+    APP.append(card);
   }
 
   // ---------- boot ----------
   async function boot(){
     if (!configured || !window.supabase){ render(); return; }
-    APP.append(
-      h("div",{class:"skel-tiles"}, [0,1,2,3].map(function(){
-        return h("div",{class:"skel-tile"},
-          h("div",{class:"skel",style:{width:"58%",height:"9px"}}),
-          h("div",{class:"skel",style:{width:"76%",height:"22px",marginTop:"10px"}}));
-      })),
-      h("div",{class:"card"},
-        h("div",{class:"skel",style:{width:"38%",height:"9px"}}),
-        h("div",{class:"skel",style:{height:"250px",marginTop:"14px"}})));
+    APP.append(h("div",{class:"card"},
+      h("div",{class:"skel",style:{width:"40%",height:"14px"}}),
+      h("div",{class:"skel",style:{width:"62%",height:"44px",marginTop:"12px"}}),
+      h("div",{class:"skel",style:{height:"40px",marginTop:"20px"}})));
 
     var sres = await sb.auth.getSession();
     session = (sres.data && sres.data.session) || null;
-
     sb.auth.onAuthStateChange(function(_event, newSession){
       var had = !!session;
       session = newSession || null;
-      if (!!session !== had){
-        loadAll().then(render).catch(function(e){ console.warn(e); render(); });
-      }
+      if (!!session !== had) loadAll().then(function(){ openOnLatest(); render(); })
+        .catch(function(e){ console.warn(e); render(); });
     });
-
     if (session){
-      try{ await loadAll(); }
+      try{ await loadAll(); openOnLatest(); }
       catch(e){
         clear(APP);
-        APP.append(h("div",{class:"card"}, h("p",null,"Couldn't reach the database: " + (e.message||e)),
-          h("button",{class:"primary", onclick:function(){ boot(); }},"Retry")));
+        APP.append(h("div",{class:"card"}, h("p",null,"Couldn't reach the database: " + (e.message || e)),
+          h("button",{class:"btn", onclick:function(){ clear(APP); boot(); }},"Retry")));
         return;
       }
     }

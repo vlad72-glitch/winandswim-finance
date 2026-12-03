@@ -59,6 +59,12 @@ alter table public.categories add column if not exists exclude_from_pl boolean n
 -- course), not running costs. They still count in profit; the Dashboard and monthly_summary()
 -- also give the profit before them.
 alter table public.categories add column if not exists is_investment boolean not null default false;
+-- The app's three views (Dec 2026): is_core marks the mandatory running costs (pool, salaries,
+-- Eversports fees, insurance, bank fees); every other cost category counts as an extra.
+-- is_personal marks income outside the business (a salary). Keep such a category
+-- exclude_from_pl = true so it never touches profit, btw or monthly_summary.
+alter table public.categories add column if not exists is_core boolean not null default false;
+alter table public.categories add column if not exists is_personal boolean not null default false;
 
 -- btw (Oct 2026, when Win and Swim left the KOR). A category's vat_code is the default for
 -- its rows; a transaction's vat_code overrides it; vat_cents pins the exact btw on one row

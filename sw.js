@@ -1,14 +1,15 @@
 /* Win and Swim Finance — service worker.
    Bump CACHE_NAME (v1 → v2 → …) whenever you change any file, so
    installed phones drop the old cached version. */
-var CACHE_NAME = "ws-finance-v24";
+var CACHE_NAME = "ws-finance-v25";
 var ASSETS = [
   "./",
   "./index.html",
   "./config.js",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./icon-maskable-512.png"
 ];
 
 self.addEventListener("install", function (e) {
